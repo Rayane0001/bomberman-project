@@ -17,9 +17,7 @@ public class DefaultMapGenerator implements IMapGenerator {
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
                 if (i == 0 || i == rows - 1 || j == 0 || j == cols - 1) {
-                    map.setAt(i, j, new Cell(new Wall(State.INDESTRUCTIBLE))); // Bordures incassables
-                } else if (i % 2 == 0 && j % 2 == 0) {
-                    map.setAt(i, j, new Cell(new Wall(State.INDESTRUCTIBLE))); // Murs incassables toutes les deux cases
+                    map.setAt(i, j, new Cell(new Wall(State.INDESTRUCTIBLE))); // Bordures incassables// Murs incassables toutes les deux cases
                 } else if (Math.random() < 0.25) { // Probabilité ajustée à 25% pour les murs destructibles
                     map.setAt(i, j, new Cell(new Wall(DEFAULT_WALL_STATE)));
                 } else {
