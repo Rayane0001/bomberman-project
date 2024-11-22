@@ -21,7 +21,6 @@ public class  SecretMapGenerator extends MapGeneratorDecorator {
                 int i = 3;
                 for (int j = 0; j + col < cols - 2 && j <= 12; j ++) {
                     if (!(j == 3 || j == 4 || j == 6 || j == 8 || j == 9)) {
-                        System.out.println(j +" "+(i + row)+","+(j+col));
                         Cell wall = new Cell(new Wall(DEFAULT_WALL_STATE));
                         map.setAt(i + row, j + col, wall);
                     }
