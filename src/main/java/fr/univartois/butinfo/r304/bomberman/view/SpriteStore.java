@@ -32,6 +32,21 @@ import javafx.scene.image.Image;
  * @version 0.1.0
  */
 public final class SpriteStore implements ISpriteStore {
+    private static SpriteStore instance;
+
+    private SpriteStore() {}
+
+
+   /**
+   * Retourne l'instance singleton de SpriteStore.
+   * @return L'instance de SpriteStore.
+   */
+    public static SpriteStore getInstance() {
+        if (instance == null) {
+            instance = new SpriteStore();
+        }
+        return instance;
+    }
 
     /**
      * La {@link Map} permettant de conserver en cache les différentes instances de

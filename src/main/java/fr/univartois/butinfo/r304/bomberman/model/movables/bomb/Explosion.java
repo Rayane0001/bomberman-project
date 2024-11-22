@@ -12,7 +12,7 @@ public class Explosion extends AbstractMovable {
 
     public static final long EXPLOSION_DURATION = 200; // 0,2 secondes
     private final long explosionBegin;
-    public static final SpriteStore spriteStore = new SpriteStore();
+    public static final SpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Crée une nouvelle instance de l'objet Explosion.
