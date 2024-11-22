@@ -198,7 +198,7 @@ public final class BombermanGame {
         if (mapGenerator != null) {
             mapGenerator.fillMap(gameMap); // Utilise le générateur de carte sélectionné
         } else {
-            new DefaultMapGenerator().fillMap(gameMap); // Générateur par défaut si aucun n’est défini
+            new SecretMapGenerator().fillMap(gameMap); // Générateur par défaut si aucun n’est défini
         }
 
         controller.prepare(gameMap);
