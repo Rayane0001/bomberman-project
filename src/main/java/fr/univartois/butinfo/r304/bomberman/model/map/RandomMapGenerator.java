@@ -7,7 +7,7 @@ import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 public class RandomMapGenerator implements IMapGenerator {
 
     public static final State DEFAULT_WALL_STATE = State.INTACT;
-    private final SpriteStore spriteStore = new SpriteStore();
+    private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     @Override
     public void fillMap(GameMap map) {

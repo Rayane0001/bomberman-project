@@ -17,7 +17,7 @@ public class Bomb extends AbstractMovable implements IBomb{
 
     public static final long BOMB_LIFESPAN = 1700; // Durée de vie de 1.7 secondes
     public static int DEFAULT_EXPLOSION_SIZE = 3;
-    public static final SpriteStore spriteStore = new SpriteStore();
+    public static final SpriteStore spriteStore = SpriteStore.getInstance();
     private int explosionSize;
     private long timeWhenDropped;
 

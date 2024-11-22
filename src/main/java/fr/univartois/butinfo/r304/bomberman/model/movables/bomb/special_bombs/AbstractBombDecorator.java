@@ -18,7 +18,7 @@ import static java.lang.System.currentTimeMillis;
  * It implement the interface IBomb that extends the interface IMovable
  */
 public abstract class AbstractBombDecorator implements IBomb {
-    protected SpriteStore spritestore = new SpriteStore();
+    protected SpriteStore spritestore = SpriteStore.getInstance();
     protected Bomb bomb; // the decorated Bomb
     private long timeWhenDropped; //We don't drop the decorated bomb, so we need it
 

@@ -6,7 +6,7 @@ import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 public class MazeMapGenerator implements IMapGenerator {
 
-    private final SpriteStore spriteStore = new SpriteStore();
+    private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     @Override
     public void fillMap(GameMap map) {
