@@ -3,6 +3,7 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.bomb;
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -81,7 +82,7 @@ public class Explosion extends AbstractMovable {
 
     /**
      * Méthode appelée lorsque cette explosion touche un ennemi.
-     * Dans cette implémentation, ne fait rien. C'est fait dans la classe {@link fr.univartois.butinfo.r304.bomberman.model.movables.Enemy}
+     * Dans cette implémentation, ne fait rien. C'est fait dans la classe {@link Enemy}
      */
     @Override
     public void hitEnemy() {

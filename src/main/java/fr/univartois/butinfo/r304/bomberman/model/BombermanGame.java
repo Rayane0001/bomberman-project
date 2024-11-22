@@ -16,7 +16,7 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.movables.EnemyHPDecorator;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.EnemyHPDecorator;
 
 import java.util.Arrays;
 import java.util.List;
@@ -24,15 +24,15 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
-import fr.univartois.butinfo.r304.bomberman.model.movables.Enemy;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.HorizontalBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.LargeBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.VerticalBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.strategy.ChaseMovementStrategy;
-import fr.univartois.butinfo.r304.bomberman.model.movables.strategy.RandomMovementStrategy;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.ChaseMovementStrategy;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.RandomMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.animation.AnimationTimer;
