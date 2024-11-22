@@ -29,9 +29,9 @@ public class EazyLevelFactory implements AbstractBombermanGameFactory {
 
 
             // Décorateur pour ajouter des points de vie à l'ennemi
-            EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, game, enemy);
+            //EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, game, enemy);
 
-            enemies.add(decoratedEnemy);
+            enemies.add(enemy);
         }
         return enemies;
     }

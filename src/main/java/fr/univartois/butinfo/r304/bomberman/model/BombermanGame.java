@@ -31,6 +31,7 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.HorizontalBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.LargeBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.VerticalBomb;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.ChaseMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.RandomMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
@@ -136,6 +137,8 @@ public final class BombermanGame {
      * Le contrôleur du jeu.
      */
     private IBombermanController controller;
+
+    private final AbstractBombermanGameFactory levelFactory = new EazyLevelFactory(this);
 
     /**
      * Crée une nouvelle instance de BombermanGame.
@@ -259,7 +262,13 @@ public final class BombermanGame {
             player.addBomb(new LargeBomb(new Bomb(this, player.getXPosition(), player.getYPosition(), 3)));
         }
 
+        List<IEnemy> enemies = levelFactory.createEnemy();
+        movableObjects.addAll(enemies);
+        for (IEnemy enemy : enemies) {
+            spawnMovable(enemy);
+        }
         // Création des ennemis avec des stratégies de déplacement
+        /*
         for (int i = 0; i < nbEnemies; i++) {
             Enemy enemy = new Enemy(this, 0, 0, spriteStore.getSprite("goblin"));
 
@@ -275,7 +284,7 @@ public final class BombermanGame {
             EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, this, enemy);
             movableObjects.add(decoratedEnemy);
             spawnMovable(decoratedEnemy);
-        }
+        }*/
     }
 
     /**
