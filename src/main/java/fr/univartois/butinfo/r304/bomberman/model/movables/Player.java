@@ -44,6 +44,10 @@ public class Player extends AbstractMovable {
         this.lives = new SimpleIntegerProperty(3);
     }
 
+    public void setLastHitTime(long time) {
+        this.lastHitTime = time;
+    }
+
     public IntegerProperty getLivesProperty() {
         return lives;
     }
