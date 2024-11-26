@@ -42,28 +42,13 @@ public final class Wall {
      *
      * @param state l'état du mur
      */
-    public Wall(State state) {
-        switch (state) {
-            case INDESTRUCTIBLE:
-                this.state = new IndestructibleWallState();
-                break;
-            case INTACT:
-                this.state = new IntactWallState();
-                break;
-            case DEGRADED:
-                this.state = new DegradedWallState();
-                break;
-            case BROKEN:
-                this.state = new BrokenWallState();
-                break;
-            default:
-                this.state = new IntactWallState();
-        }
+    public Wall(IWallState state) {
+        this.state = state;
         this.sprite = this.state.getSprite();
     }
 
     public Wall() {
-        this(State.INTACT);
+        this(new IntactWallState());
     }
 
     /**
