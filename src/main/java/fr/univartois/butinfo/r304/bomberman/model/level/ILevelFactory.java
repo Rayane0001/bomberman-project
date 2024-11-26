@@ -8,9 +8,11 @@ import java.util.List;
 
 
 public interface ILevelFactory {
-    List<IEnemy> createEnemy();
+    List<IEnemy> createEnemy(Player player);
     ILevelFactory nextBombermanGameFactory();
     IMapGenerator getMapGenerator();
     void giveBombs(Player player);
     int getLife();
+
+    int getNbEnemies();
 }
