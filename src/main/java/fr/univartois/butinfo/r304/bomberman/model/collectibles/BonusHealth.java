@@ -5,6 +5,7 @@ import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
+import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 /**
  * La classe {@link BonusHealth} représente un bonus qui augmente la santé du joueur.
@@ -22,6 +23,8 @@ public class BonusHealth extends AbstractMovable implements ICollectible {
     public BonusHealth(BombermanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
+
+    private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Actions effectuées lorsque le bonus est collecté par un joueur.
@@ -76,5 +79,11 @@ public class BonusHealth extends AbstractMovable implements ICollectible {
      */
     public void applyEffect(Player player) {
         player.getLivesProperty().set(player.getLives() + 2); // Augmente la santé du joueur de 2.
+    }
+
+    @Override
+    public Sprite getSprite() {
+        // Retourne le sprite associé au bonus de bombe
+        return spriteStore.getSprite("health_bonus");
     }
 }
