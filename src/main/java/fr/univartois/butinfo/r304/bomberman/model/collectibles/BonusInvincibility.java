@@ -5,6 +5,7 @@ import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
+import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 /**
  * La classe {@link BonusInvincibility} représente un bonus qui rend le joueur invincible temporairement.
@@ -22,6 +23,8 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
     public BonusInvincibility(BombermanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
+
+    private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Actions effectuées lorsque le bonus est collecté par un joueur.
@@ -90,5 +93,11 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
                 e.printStackTrace();
             }
         }).start();
+    }
+
+    @Override
+    public Sprite getSprite() {
+        // Retourne le sprite associé au bonus de bombe
+        return spriteStore.getSprite("invincibility_bonus");
     }
 }
