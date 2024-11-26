@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.bomberman.model;
+package fr.univartois.butinfo.r304.bomberman.model.level;
 
 import fr.univartois.butinfo.r304.bomberman.model.map.IMapGenerator;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
