@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.bomberman.model.level.HardLevelFactory;
+import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.level.ILevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
@@ -63,8 +63,6 @@ public final class BombermanGame {
      */
     public static final int DEFAULT_SPEED = 75;
 
-
-
     /**
      * La largeur de la carte du jeu (en pixels).
      */
@@ -93,7 +91,7 @@ public final class BombermanGame {
     /**
      * Le nombre d'ennemis initialement dans le jeu.
      */
-    private final int nbEnemies;
+    private int nbEnemies;
 
     /**
      * Le nombre d'ennemis restant dans le jeu.
@@ -115,7 +113,7 @@ public final class BombermanGame {
      */
     private IBombermanController controller;
 
-    private final ILevelFactory levelFactory;
+    private ILevelFactory levelFactory;
 
     /**
      * Crée une nouvelle instance de BombermanGame.
@@ -129,7 +127,7 @@ public final class BombermanGame {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
-        this.levelFactory = new HardLevelFactory(this);
+        this.levelFactory = new EasyLevelFactory(this);
         this.nbEnemies = levelFactory.getNbEnemies();
     }
 
@@ -164,6 +162,7 @@ public final class BombermanGame {
      * Prépare une partie de Bomberman avant qu'elle ne démarre.
      */
     public void prepare() {
+        nbEnemies = levelFactory.getNbEnemies();
         gameMap = createMap();
 
         setMapGenerator(levelFactory.getMapGenerator());
@@ -189,6 +188,7 @@ public final class BombermanGame {
      * Démarre la partie de Bomberman.
      */
     public void start() {
+        prepare();
         createMovables();
         initStatistics();
         animation.start();
@@ -416,6 +416,7 @@ public final class BombermanGame {
         if (remainingEnemies == 0) {
             // Tous les ennemis ont été tués : la partie est terminée.
             gameOver("YOU WIN!");
+            levelFactory = levelFactory.nextBombermanGameFactory();
         }
     }
 

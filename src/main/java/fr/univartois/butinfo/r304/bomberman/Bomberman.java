@@ -62,7 +62,7 @@ public final class Bomberman extends Application {
         BombermanGame game = new BombermanGame(
                 GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance());
         controller.setGame(game);
-    game.setController(controller);
+        game.setController(controller);
         game.prepare();
 
         // On peut maintenant afficher la scène et la fenêtre.
