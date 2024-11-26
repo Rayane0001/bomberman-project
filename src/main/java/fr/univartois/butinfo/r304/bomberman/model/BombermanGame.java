@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.bomberman.model.level.HardLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.level.ILevelFactory;
-import fr.univartois.butinfo.r304.bomberman.model.level.NormalLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
@@ -142,7 +142,7 @@ public final class BombermanGame {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
-        this.levelFactory = new NormalLevelFactory(this);
+        this.levelFactory = new HardLevelFactory(this);
         this.nbEnemies = levelFactory.getNbEnemies();
     }
 

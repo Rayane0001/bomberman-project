@@ -59,7 +59,7 @@ public class NormalLevelFactory implements ILevelFactory {
 
     @Override
     public ILevelFactory nextBombermanGameFactory() {
-        return null;
+        return new HardLevelFactory(game);
     }
 
     @Override
