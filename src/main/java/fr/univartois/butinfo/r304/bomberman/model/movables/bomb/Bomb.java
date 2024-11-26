@@ -164,7 +164,8 @@ public class Bomb extends AbstractMovable implements IBomb{
 
             // Si le mur a été complètement détruit, on remplace par un bonus ou un sol.
             if (replace.getState() == null) {
-                replace.generateBonus(); // Générer un bonus aléatoire pour ce mur
+                // On passe les coordonnées (x, y) et le jeu 'game' à generateBonus().
+                replace.generateBonus(game, x, y);  // Générer un bonus aléatoire pour ce mur
                 ICollectible bonus = replace.getBonus(); // Récupérer le bonus généré
 
                 if (bonus != null) {
