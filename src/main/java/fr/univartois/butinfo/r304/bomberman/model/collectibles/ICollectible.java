@@ -3,14 +3,11 @@ package fr.univartois.butinfo.r304.bomberman.model.collectibles;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 
 /**
- * Interface définissant le comportement des objets collectables.
+ * Interface représentant un objet collectable dans le jeu
  */
 public interface ICollectible {
-
     /**
-     * Méthode appelée lorsque le joueur collecte l'objet.
-     *
-     * @param player Le joueur qui collecte l'objet.
+     * Action à effectuer lorsque l'objet est collecté.
      */
-    void collect(Player player);
+    void onCollected();
 }
