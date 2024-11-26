@@ -1,6 +1,8 @@
-package fr.univartois.butinfo.r304.bomberman.model.map;
+package fr.univartois.butinfo.r304.bomberman.model.map.generator;
 
-public abstract class MapGeneratorDecorator implements IMapGenerator{
+import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
+
+public abstract class MapGeneratorDecorator implements IMapGenerator {
     int rows;
     int cols;
     IMapGenerator generator = new DefaultMapGenerator();

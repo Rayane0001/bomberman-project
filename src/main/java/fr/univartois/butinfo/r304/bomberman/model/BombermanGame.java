@@ -16,6 +16,7 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
+import fr.univartois.butinfo.r304.bomberman.model.map.generator.*;
 import fr.univartois.butinfo.r304.bomberman.model.movables.EnemyHPDecorator;
 
 import java.util.Arrays;
