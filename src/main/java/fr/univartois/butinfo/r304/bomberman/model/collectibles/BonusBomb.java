@@ -8,6 +8,7 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
+import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 /**
  * La classe {@link BonusBomb} représente un bonus qui augmente le nombre de bombes que le joueur peut poser.
@@ -25,6 +26,8 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
     public BonusBomb(BombermanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
+
+    private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Actions effectuées lorsque le bonus est collecté par un joueur.
@@ -80,5 +83,11 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
      */
     public IBomb getBomb(Player player) {
         return new Bomb(game, player.getX(), player.getY(), 3); // La puissance de la bombe est fixée à 3.
+    }
+
+    @Override
+    public Sprite getSprite() {
+        // Retourne le sprite associé au bonus de bombe
+        return spriteStore.getSprite("bonus_bomb");
     }
 }
