@@ -1,6 +1,6 @@
 package fr.univartois.butinfo.r304.bomberman.model.map;
 
-import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.State;
+import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IntactWallState;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -18,7 +18,7 @@ public class SpiralMapGenerator implements IMapGenerator {
         for (int i = 0; i < rows * cols / 2; i++) {
             if (x > 0 && x < rows - 1 && y > 0 && y < cols - 1) {
                 if (Math.random() < 0.1) {
-                    map.setAt(x, y, new Cell(new Wall(State.INTACT))); // Murs destructibles éparpillés
+                    map.setAt(x, y, new Cell(new Wall(new IntactWallState()))); // Murs destructibles éparpillés
                 } else {
                     map.setAt(x, y, new Cell(spriteStore.getSprite("lawn"))); // Pelouse
                 }
