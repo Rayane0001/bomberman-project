@@ -1,8 +1,27 @@
+/**
+ * Ce logiciel est distribué à des fins éducatives.
+ *
+ * Il est fourni "tel quel", sans garantie d’aucune sorte, explicite
+ * ou implicite, notamment sans garantie de qualité marchande, d’adéquation
+ * à un usage particulier et d’absence de contrefaçon.
+ * En aucun cas, les auteurs ou titulaires du droit d’auteur ne seront
+ * responsables de tout dommage, réclamation ou autre responsabilité, que ce
+ * soit dans le cadre d’un contrat, d’un délit ou autre, en provenance de,
+ * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
+ * d’autres éléments du logiciel.
+ *
+ * (c) 2022-2024 Romain Wallon - Université d'Artois.
+ * Tous droits réservés.
+ */
+
 package fr.univartois.butinfo.r304.bomberman.model.map.walls;
 
+import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusFactory;
 import fr.univartois.butinfo.r304.bomberman.model.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.*;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
+
 
 /**
  * La classe {@link Wall} représente un mur de briques sur la carte du jeu.
@@ -19,69 +38,21 @@ public final class Wall {
      * Le sprite représentant ce mur sur la carte.
      */
     private Sprite sprite;
-
-    /**
-     * L'état actuel du mur.
-     */
     private IWallState state;
-
-    /**
-     * Le bonus attribué au mur, ou null s'il n'y a pas de bonus.
-     */
-    private final ICollectible bonus;
-
-    /**
-     * Retourne le bonus du mur.
-     *
-     * @return Le bonus, ou null s'il n'y en a pas.
-     */
-    public ICollectible getBonus() {
-        return bonus;
-    }
-
-    /**
-     * Détermine si le mur contient un bonus.
-     *
-     * @return true si un bonus est présent, false sinon.
-     */
-    public boolean hasBonus() {
-        return bonus != null;
-    }
+    private ICollectible bonus; // Le bonus associé au mur, peut être null.
 
     /**
      * Crée une nouvelle instance de Wall.
      *
-     * @param state L'état initial du mur.
-     * @param bonus Le bonus associé à ce mur (peut être null).
+     * @param state l'état du mur
      */
-    public Wall(State state, ICollectible bonus) {
-        switch (state) {
-            case INDESTRUCTIBLE:
-                this.state = new IndestructibleWallState();
-                break;
-            case INTACT:
-                this.state = new IntactWallState();
-                break;
-            case DEGRADED:
-                this.state = new DegradedWallState();
-                break;
-            case BROKEN:
-                this.state = new BrokenWallState();
-                break;
-            default:
-                this.state = new IntactWallState();
-        }
+    public Wall(IWallState state) {
+        this.state = state;
         this.sprite = this.state.getSprite();
-        this.bonus = bonus;
     }
 
-    /**
-     * Crée un mur sans bonus, avec un état par défaut.
-     *
-     * @param state L'état initial du mur.
-     */
-    public Wall(State state) {
-        this(state, null);
+    public Wall() {
+        this(new IntactWallState());
     }
 
     /**
@@ -106,5 +77,15 @@ public final class Wall {
 
     public IWallState getState() {
         return state;
+    }
+
+    // Génère un bonus aléatoire lorsqu'un mur est détruit
+    public void generateBonus(BombermanGame game, double x, double y) {
+        this.bonus = BonusFactory.generateRandomBonus(game, x, y);
+    }
+
+    // Retourne le bonus associé au mur (si disponible)
+    public ICollectible getBonus() {
+        return bonus;
     }
 }

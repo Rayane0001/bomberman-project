@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.bomb;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
+import fr.univartois.butinfo.r304.bomberman.model.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
@@ -137,34 +138,22 @@ public class Bomb extends AbstractMovable implements IBomb{
 
         iteration++;
         if (iteration > explosionSize) {
-            // On arrête la propagation de l'explosion si la taille maximale est atteinte.
-            return;
+            return;  // On arrête la propagation de l'explosion si la taille maximale est atteinte.
         }
 
         // Mise à jour des coordonnées selon la direction
         switch (direction) {
-            case 0: // droite
-                x += cellHeight;
-                break;
-            case 1: // gauche
-                x -= cellHeight;
-                break;
-            case 2: // bas
-                y += cellHeight;
-                break;
-            case 3: // haut
-                y -= cellHeight;
-                break;
-            default:
-              break;
+            case 0: x += cellHeight; break; // droite
+            case 1: x -= cellHeight; break; // gauche
+            case 2: y += cellHeight; break; // bas
+            case 3: y -= cellHeight; break; // haut
+            default: break;
         }
 
-        // Vérifie si on dépasse les limites de la carte.
         if ((x < 0) || (x > limitMaxX) || (y < 0) || (y > limitMaxY)) {
             return;  // On a atteint la limite de la carte.
         }
 
-        // Ajout de l'explosion dans la cellule.
         game.addMovable(new Explosion(game, x, y));
 
         // Vérification de la cellule actuelle pour voir s'il y a un mur.
@@ -172,19 +161,31 @@ public class Bomb extends AbstractMovable implements IBomb{
         if (currentCell.getWall() != null) {
             currentCell.getWall().nextState(); // Le mur passe à l'état suivant.
             Wall replace = currentCell.getWall(); // Le mur qui a été détruit.
-            if (replace.getState() == null) { // Le mur est un mur vide. TODO : trouver une autre implémentation
-                currentCell.replaceBy(new Cell(spriteStore.getSprite("lawn")));
+
+            // Si le mur a été complètement détruit, on remplace par un bonus ou un sol.
+            if (replace.getState() == null) {
+                // On passe les coordonnées (x, y) et le jeu 'game' à generateBonus().
+                replace.generateBonus(game, x, y);  // Générer un bonus aléatoire pour ce mur
+                ICollectible bonus = replace.getBonus(); // Récupérer le bonus généré
+
+                if (bonus != null) {
+                    // Remplacer le mur détruit par un bonus.
+                    currentCell.replaceBy(new Cell(bonus));
+                } else {
+                    // Si aucun bonus, on remplace simplement par un sol.
+                    currentCell.replaceBy(new Cell(spriteStore.getSprite("lawn")));
+                }
             } else {
+                // Si le mur n'est pas détruit complètement, on garde l'état suivant du mur.
                 currentCell.replaceBy(new Cell(replace));
             }
-            //currentCell.replaceBy(new Cell(spriteStore.getSprite("lawn")));
-            return;  // On arrête la propagation de l'explosion car un mur a été détruit.
+
+            return; // On arrête la propagation de l'explosion car un mur a été détruit.
         }
 
         // Si aucun mur n'est rencontré, continue à propager l'explosion dans la même direction.
         spreadExplosion(direction, x, y, iteration, cellHeight);
     }
-
 
     /**
      * Méthode appelée lorsque la bombe touche un ennemi.

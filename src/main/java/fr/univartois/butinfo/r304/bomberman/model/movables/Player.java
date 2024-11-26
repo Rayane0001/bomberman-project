@@ -2,6 +2,9 @@ package fr.univartois.butinfo.r304.bomberman.model.movables;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
+import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusBomb;
+import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusHealth;
+import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusInvincibility;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.beans.binding.Bindings;
@@ -42,6 +45,11 @@ public class Player extends AbstractMovable {
         this.invulnerableAppearance = invulnerableSprite;
         this.score = new SimpleIntegerProperty(0);
         this.lives = new SimpleIntegerProperty(3);
+    }
+
+    // Ajout d'une méthode publique pour récupérer la durée d'invulnérabilité
+    public static int getCooldownTime() {
+        return COOLDOWN_TIME;
     }
 
     public void setLastHitTime(long time) {
@@ -117,6 +125,30 @@ public class Player extends AbstractMovable {
 
     @Override
     public void collidedWith(IMovable other) {
+
+    }
+
+    public void collidedWith(BonusBomb other) {
+        other.onCollected();
+        this.addBomb(other.getBomb(this));
+    }
+    public void collidedWith(BonusInvincibility bonus) {
+        bonus.onCollected();
+        bonus.applyEffect(this);
+    }
+    public void collidedWith(BonusHealth bonus) {
+        bonus.onCollected();
+        bonus.applyEffect(this);
+    }
+
+    // Méthode pour changer temporairement l'apparence (invulnérable)
+    public void setTemporaryInvulnerableAppearance() {
+        setSprite(invulnerableAppearance);
+    }
+
+    // Méthode pour restaurer l'apparence originale
+    public void restoreOriginalAppearance() {
+        setSprite(originalAppearance);
     }
 
     /**
