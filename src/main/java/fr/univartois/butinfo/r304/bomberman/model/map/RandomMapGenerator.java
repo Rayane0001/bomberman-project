@@ -1,27 +1,22 @@
 package fr.univartois.butinfo.r304.bomberman.model.map;
 
-import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IndestructibleWallState;
-import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IntactWallState;
+import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.State;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
-public class RandomMapGenerator implements IMapGenerator {
+public class RandomMapGenerator extends MapGeneratorDecorator {
 
+    public static final State DEFAULT_WALL_STATE = State.INTACT;
     private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     @Override
     public void fillMap(GameMap map) {
-        int rows = map.getHeight();
-        int cols = map.getWidth();
+        super.fillMap(map);
 
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                if (i == 0 || i == rows - 1 || j == 0 || j == cols - 1) {
-                    map.setAt(i, j, new Cell(new Wall(new IndestructibleWallState()))); // Bordures incassables
-                } else if (i % 2 == 0 && j % 2 == 0) {
-                    map.setAt(i, j, new Cell(new Wall(new IndestructibleWallState()))); // Murs incassables toutes les deux cases
-                } else if (Math.random() < 0.3) { // Probabilité de 30% pour les murs destructibles
-                    map.setAt(i, j, new Cell(new Wall(new IntactWallState())));
+        for (int i = 1; i < rows-1; i++) {
+            for (int j = 1; j < cols-1; j++) {// Bordures incassables// Murs incassables toutes les deux cases
+                if (Math.random() < 0.3) { // Probabilité de 30% pour les murs destructibles
+                    map.setAt(i, j, new Cell(new Wall(DEFAULT_WALL_STATE)));
                 } else {
                     map.setAt(i, j, new Cell(spriteStore.getSprite("lawn"))); // Pelouse
                 }

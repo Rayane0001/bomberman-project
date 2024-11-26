@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.level.ILevelFactory;
+import fr.univartois.butinfo.r304.bomberman.model.level.NormalLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
@@ -128,7 +128,7 @@ public final class BombermanGame {
      */
     private IBombermanController controller;
 
-    private final ILevelFactory levelFactory = new EasyLevelFactory(this);
+    private final ILevelFactory levelFactory;
 
     /**
      * Crée une nouvelle instance de BombermanGame.
@@ -137,13 +137,13 @@ public final class BombermanGame {
      * @param gameHeight La hauteur de la carte du jeu.
      * @param spriteStore L'instance de {@link ISpriteStore} permettant de créer les
      *        {@link Sprite} du jeu.
-     * @param nbEnemies Le nombre d'ennemis dans le jeu.
      */
-    public BombermanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore, int nbEnemies) {
+    public BombermanGame(int gameWidth, int gameHeight, ISpriteStore spriteStore) {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
-        this.nbEnemies = nbEnemies;
+        this.levelFactory = new NormalLevelFactory(this);
+        this.nbEnemies = levelFactory.getNbEnemies();
     }
 
     /**
@@ -228,7 +228,7 @@ public final class BombermanGame {
         levelFactory.giveBombs(player);
 
         // Ajout et apparition des enemies
-        List<IEnemy> enemies = levelFactory.createEnemy();
+        List<IEnemy> enemies = levelFactory.createEnemy(player);
         movableObjects.addAll(enemies);
         for (IEnemy enemy : enemies) {
             spawnMovable(enemy);
@@ -395,6 +395,7 @@ public final class BombermanGame {
      *
      */
     public void enemyIsDead(IMovable enemy) {
+        System.out.println("ok");
         // Mettre à jour le score du joueur (exemple : +100 points par ennemi).
         player.addScore(100);
 

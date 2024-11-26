@@ -12,7 +12,6 @@ import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class EasyLevelFactory implements ILevelFactory {
 
     private static final int BOMB_SIZE = 3;
@@ -30,7 +29,7 @@ public class EasyLevelFactory implements ILevelFactory {
     }
 
     @Override
-    public List<IEnemy> createEnemy() {
+    public List<IEnemy> createEnemy(Player player) {
         List<IEnemy> enemies = new ArrayList<>();
 
         for (int i = 0; i < nbEnemies; i++) {
@@ -49,7 +48,7 @@ public class EasyLevelFactory implements ILevelFactory {
 
     @Override
     public ILevelFactory nextBombermanGameFactory() {
-        return null;
+        return new NormalLevelFactory(game);
     }
 
     @Override
@@ -77,5 +76,10 @@ public class EasyLevelFactory implements ILevelFactory {
     @Override
     public int getLife() {
         return 5;
+    }
+
+    @Override
+    public int getNbEnemies() {
+        return nbEnemies;
     }
 }
