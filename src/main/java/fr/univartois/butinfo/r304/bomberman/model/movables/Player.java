@@ -40,11 +40,13 @@ public class Player extends AbstractMovable {
      * @param game               Le jeu auquel appartient le joueur.
      * @param xPosition          La position initiale en x.
      * @param yPosition          La position initiale en y.
+     * @param sprite             Apparence normale du joueur.
+     * @param invulnerableSprite Apparence du joueur en état d'invulnérabilité.
      */
-    public Player(BombermanGame game, double xPosition, double yPosition) {
+    public Player(BombermanGame game, double xPosition, double yPosition, int lives) {
         super(game, xPosition, yPosition, SpriteStore.getInstance().getSprite("guy"));
         this.score = new SimpleIntegerProperty(0);
-        this.lives = new SimpleIntegerProperty(3);
+        this.lives = new SimpleIntegerProperty(lives);
     }
 
     // Ajout d'une méthode publique pour récupérer la durée d'invulnérabilité

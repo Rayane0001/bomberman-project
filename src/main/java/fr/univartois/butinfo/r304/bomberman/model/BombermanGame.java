@@ -64,15 +64,6 @@ public final class BombermanGame {
         this.mapGenerator = mapGenerator;
     }
 
-    private final List<IMapGenerator> generators = Arrays.asList(
-            new DefaultMapGenerator(),
-            new MapCroixGenerator(),
-            new RandomMapGenerator(),
-            new SpiralMapGenerator(),
-            new MazeMapGenerator(),
-            new IslandMapGenerator()
-    );
-
     /**
      * Le génarateur de nombres aléatoires utilisé dans le jeu.
      */
@@ -83,10 +74,7 @@ public final class BombermanGame {
      */
     public static final int DEFAULT_SPEED = 75;
 
-    /**
-     * Le nombre de bombes initialement disponibles pour le joueur.
-     */
-    public static final int DEFAULT_BOMBS = 500;
+
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -138,7 +126,7 @@ public final class BombermanGame {
      */
     private IBombermanController controller;
 
-    private final AbstractBombermanGameFactory levelFactory = new EazyLevelFactory(this);
+    private final ILevelFactory levelFactory = new EasyLevelFactory(this);
 
     /**
      * Crée une nouvelle instance de BombermanGame.
@@ -165,16 +153,7 @@ public final class BombermanGame {
         this.controller = controller;
     }
 
-    /**
-     * Donne l'instance de {@link ISpriteStore} permettant de créer les {@link Sprite} du jeu..
-     *
-     * @return L'instance de {@link ISpriteStore} permettant de créer les {@link Sprite} du jeu..
-     */
-    public ISpriteStore getSpriteStore() {
-        return spriteStore;
-    }
-
-    /**
+        /**
      * Donne la largeur de la carte du jeu (en pixels).
      *
      * @return La largeur de la carte du jeu.
@@ -198,11 +177,8 @@ public final class BombermanGame {
     public void prepare() {
         gameMap = createMap();
 
-        if (mapGenerator != null) {
-            mapGenerator.fillMap(gameMap); // Utilise le générateur de carte sélectionné
-        } else {
-            new SecretMapGenerator().fillMap(gameMap); // Générateur par défaut si aucun n’est défini
-        }
+        setMapGenerator(levelFactory.getMapGenerator());
+        mapGenerator.fillMap(gameMap);
 
         controller.prepare(gameMap);
     }
@@ -242,45 +218,19 @@ public final class BombermanGame {
         // Création et placement du joueur sur la carte.
         player = new Player(this, PLAYER_INITIAL_X, PLAYER_INITIAL_Y);
 
+        // Ajout du joueur dans la liste des objets pouvant se déplacer
         movableObjects.add(player);
         spawnMovable(player);
 
         // Ajout des bombes initiales pour le joueur.
-        for (int i = 0; i < DEFAULT_BOMBS; i++) {
-            // ajoute une bombe horizontale
-            player.addBomb(new HorizontalBomb(new Bomb(this, player.getXPosition(), player.getYPosition())));
-            // ajoute une bombe verticale
-            player.addBomb(new VerticalBomb(new Bomb(this, player.getXPosition(), player.getYPosition())));
-            // ajoute une bombe normale avec pour taille par défaut 3
-            Bomb bomb = new Bomb(this, player.getXPosition(), player.getYPosition(), spriteStore.getSprite("bomb"), 3); // Taille de l'explosion fixée à 3
-            player.addBomb(bomb);
-            // ajoute une grosse bombe (taille par défaut 8)
-            player.addBomb(new LargeBomb(new Bomb(this, player.getXPosition(), player.getYPosition(), 3)));
-        }
+        levelFactory.giveBombs(player);
 
+        // Ajout et apparition des enemies
         List<IEnemy> enemies = levelFactory.createEnemy();
         movableObjects.addAll(enemies);
         for (IEnemy enemy : enemies) {
             spawnMovable(enemy);
         }
-        // Création des ennemis avec des stratégies de déplacement
-        /*
-        for (int i = 0; i < nbEnemies; i++) {
-            Enemy enemy = new Enemy(this, 0, 0, spriteStore.getSprite("goblin"));
-
-            if (i % 2 == 0) {
-                // Ennemi avec mouvement aléatoire
-                enemy.setMovementStrategy(new RandomMovementStrategy(5, this)); // Ajuste le 5 selon le pourcentage souhaité de changement de direction
-            } else {
-                // Ennemi agressif
-                enemy.setMovementStrategy(new ChaseMovementStrategy(player, this));
-            }
-
-            // Décorateur pour ajouter des points de vie à l'ennemi
-            EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, this, enemy);
-            movableObjects.add(decoratedEnemy);
-            spawnMovable(decoratedEnemy);
-        }*/
     }
 
     /**

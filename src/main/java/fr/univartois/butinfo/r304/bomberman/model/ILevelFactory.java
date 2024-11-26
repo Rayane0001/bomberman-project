@@ -1,0 +1,16 @@
+package fr.univartois.butinfo.r304.bomberman.model;
+
+import fr.univartois.butinfo.r304.bomberman.model.map.IMapGenerator;
+import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
+
+import java.util.List;
+
+
+public interface ILevelFactory {
+    List<IEnemy> createEnemy();
+    ILevelFactory nextBombermanGameFactory();
+    IMapGenerator getMapGenerator();
+    void giveBombs(Player player);
+    int getLife();
+}
