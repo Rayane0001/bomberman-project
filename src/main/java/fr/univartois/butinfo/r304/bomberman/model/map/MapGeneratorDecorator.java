@@ -1,6 +1,6 @@
 package fr.univartois.butinfo.r304.bomberman.model.map;
 
-public abstract class MapGeneratorDecorator implements IMapGenerator{
+public abstract class MapGeneratorDecorator implements IMapGenerator {
     int rows;
     int cols;
     IMapGenerator generator = new DefaultMapGenerator();

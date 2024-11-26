@@ -36,12 +36,12 @@ public class Player extends AbstractMovable {
      * @param sprite             Apparence normale du joueur.
      * @param invulnerableSprite Apparence du joueur en état d'invulnérabilité.
      */
-    public Player(BombermanGame game, double xPosition, double yPosition, Sprite sprite, Sprite invulnerableSprite) {
+    public Player(BombermanGame game, double xPosition, double yPosition, Sprite sprite, Sprite invulnerableSprite, int lives) {
         super(game, xPosition, yPosition, sprite);
         this.originalAppearance = sprite;
         this.invulnerableAppearance = invulnerableSprite;
         this.score = new SimpleIntegerProperty(0);
-        this.lives = new SimpleIntegerProperty(3);
+        this.lives = new SimpleIntegerProperty(lives);
     }
 
     public IntegerProperty getLivesProperty() {

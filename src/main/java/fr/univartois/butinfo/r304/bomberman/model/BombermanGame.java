@@ -16,24 +16,14 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.EnemyHPDecorator;
-
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.HorizontalBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.LargeBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.VerticalBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.ChaseMovementStrategy;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.RandomMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -46,9 +36,6 @@ import javafx.animation.AnimationTimer;
  * @version 0.1.0
  */
 public final class BombermanGame {
-
-
-
     // Constantes pour la position initiale du joueur. (à modifier potentiellement plus tard)
     public static final double PLAYER_INITIAL_X = 100.0;  // Position initiale en X
     public static final double PLAYER_INITIAL_Y = 100.0;  // Position initiale en Y
@@ -64,15 +51,6 @@ public final class BombermanGame {
         this.mapGenerator = mapGenerator;
     }
 
-    private final List<IMapGenerator> generators = Arrays.asList(
-            new DefaultMapGenerator(),
-            new MapCroixGenerator(),
-            new RandomMapGenerator(),
-            new SpiralMapGenerator(),
-            new MazeMapGenerator(),
-            new IslandMapGenerator()
-    );
-
     /**
      * Le génarateur de nombres aléatoires utilisé dans le jeu.
      */
@@ -83,10 +61,7 @@ public final class BombermanGame {
      */
     public static final int DEFAULT_SPEED = 75;
 
-    /**
-     * Le nombre de bombes initialement disponibles pour le joueur.
-     */
-    public static final int DEFAULT_BOMBS = 500;
+
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -138,7 +113,7 @@ public final class BombermanGame {
      */
     private IBombermanController controller;
 
-    private final AbstractBombermanGameFactory levelFactory = new EazyLevelFactory(this);
+    private final ILevelFactory levelFactory = new EasyLevelFactory(this);
 
     /**
      * Crée une nouvelle instance de BombermanGame.
@@ -165,16 +140,7 @@ public final class BombermanGame {
         this.controller = controller;
     }
 
-    /**
-     * Donne l'instance de {@link ISpriteStore} permettant de créer les {@link Sprite} du jeu..
-     *
-     * @return L'instance de {@link ISpriteStore} permettant de créer les {@link Sprite} du jeu..
-     */
-    public ISpriteStore getSpriteStore() {
-        return spriteStore;
-    }
-
-    /**
+        /**
      * Donne la largeur de la carte du jeu (en pixels).
      *
      * @return La largeur de la carte du jeu.
@@ -198,11 +164,8 @@ public final class BombermanGame {
     public void prepare() {
         gameMap = createMap();
 
-        if (mapGenerator != null) {
-            mapGenerator.fillMap(gameMap); // Utilise le générateur de carte sélectionné
-        } else {
-            new SecretMapGenerator().fillMap(gameMap); // Générateur par défaut si aucun n’est défini
-        }
+        setMapGenerator(levelFactory.getMapGenerator());
+        mapGenerator.fillMap(gameMap);
 
         controller.prepare(gameMap);
     }
@@ -224,9 +187,6 @@ public final class BombermanGame {
      * Démarre la partie de Bomberman.
      */
     public void start() {
-        // Sélection d'une carte aléatoirement
-        this.mapGenerator = generators.get(RANDOM.nextInt(generators.size()));
-
         createMovables();
         initStatistics();
         animation.start();
@@ -244,29 +204,22 @@ public final class BombermanGame {
         Sprite invulnerableSprite = spriteStore.getSprite("guy_invulnerable"); // Sprite pour l'invulnérabilité
 
         // Initialisation du joueur avec le sprite normal et invulnérable
-        player = new Player(this, PLAYER_INITIAL_X, PLAYER_INITIAL_Y, playerSprite, invulnerableSprite);
+        player = new Player(this, PLAYER_INITIAL_X, PLAYER_INITIAL_Y, playerSprite, invulnerableSprite, levelFactory.getLife());
 
+        // Ajout du joueur dans la liste des objets pouvant se déplacer
         movableObjects.add(player);
         spawnMovable(player);
 
         // Ajout des bombes initiales pour le joueur.
-        for (int i = 0; i < DEFAULT_BOMBS; i++) {
-            // ajoute une bombe horizontale
-            player.addBomb(new HorizontalBomb(new Bomb(this, player.getXPosition(), player.getYPosition())));
-            // ajoute une bombe verticale
-            player.addBomb(new VerticalBomb(new Bomb(this, player.getXPosition(), player.getYPosition())));
-            // ajoute une bombe normale avec pour taille par défaut 3
-            Bomb bomb = new Bomb(this, player.getXPosition(), player.getYPosition(), spriteStore.getSprite("bomb"), 3); // Taille de l'explosion fixée à 3
-            player.addBomb(bomb);
-            // ajoute une grosse bombe (taille par défaut 8)
-            player.addBomb(new LargeBomb(new Bomb(this, player.getXPosition(), player.getYPosition(), 3)));
-        }
+        levelFactory.giveBombs(player);
 
+        // Ajout et apparition des enemies
         List<IEnemy> enemies = levelFactory.createEnemy();
         movableObjects.addAll(enemies);
         for (IEnemy enemy : enemies) {
             spawnMovable(enemy);
         }
+
         // Création des ennemis avec des stratégies de déplacement
         /*
         for (int i = 0; i < nbEnemies; i++) {
