@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.bomberman.model.level.HardLevelFactory;
+import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.level.ILevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
@@ -48,9 +48,6 @@ import javafx.animation.AnimationTimer;
  * @version 0.1.0
  */
 public final class BombermanGame {
-
-
-
     // Constantes pour la position initiale du joueur. (à modifier potentiellement plus tard)
     public static final double PLAYER_INITIAL_X = 100.0;  // Position initiale en X
     public static final double PLAYER_INITIAL_Y = 100.0;  // Position initiale en Y
@@ -75,8 +72,6 @@ public final class BombermanGame {
      * La vitesse de déplacement du joueur (en pixels/s).
      */
     public static final int DEFAULT_SPEED = 75;
-
-
 
     /**
      * La largeur de la carte du jeu (en pixels).
@@ -106,7 +101,7 @@ public final class BombermanGame {
     /**
      * Le nombre d'ennemis initialement dans le jeu.
      */
-    private final int nbEnemies;
+    private int nbEnemies;
 
     /**
      * Le nombre d'ennemis restant dans le jeu.
@@ -128,7 +123,7 @@ public final class BombermanGame {
      */
     private IBombermanController controller;
 
-    private final ILevelFactory levelFactory;
+    private ILevelFactory levelFactory;
 
     /**
      * Crée une nouvelle instance de BombermanGame.
@@ -142,7 +137,7 @@ public final class BombermanGame {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
-        this.levelFactory = new HardLevelFactory(this);
+        this.levelFactory = new EasyLevelFactory(this);
         this.nbEnemies = levelFactory.getNbEnemies();
     }
 
@@ -177,6 +172,7 @@ public final class BombermanGame {
      * Prépare une partie de Bomberman avant qu'elle ne démarre.
      */
     public void prepare() {
+        nbEnemies = levelFactory.getNbEnemies();
         gameMap = createMap();
 
         setMapGenerator(levelFactory.getMapGenerator());
@@ -202,9 +198,7 @@ public final class BombermanGame {
      * Démarre la partie de Bomberman.
      */
     public void start() {
-        // Sélection d'une carte aléatoirement
-        this.mapGenerator = generators.get(RANDOM.nextInt(generators.size()));
-
+        prepare();
         createMovables();
         initStatistics();
         animation.start();
@@ -233,6 +227,25 @@ public final class BombermanGame {
         for (IEnemy enemy : enemies) {
             spawnMovable(enemy);
         }
+
+        // Création des ennemis avec des stratégies de déplacement
+        /*
+        for (int i = 0; i < nbEnemies; i++) {
+            Enemy enemy = new Enemy(this, 0, 0, spriteStore.getSprite("goblin"));
+
+            if (i % 2 == 0) {
+                // Ennemi avec mouvement aléatoire
+                enemy.setMovementStrategy(new RandomMovementStrategy(5, this)); // Ajuste le 5 selon le pourcentage souhaité de changement de direction
+            } else {
+                // Ennemi agressif
+                enemy.setMovementStrategy(new ChaseMovementStrategy(player, this));
+            }
+
+            // Décorateur pour ajouter des points de vie à l'ennemi
+            EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, this, enemy);
+            movableObjects.add(decoratedEnemy);
+            spawnMovable(decoratedEnemy);
+        }*/
     }
 
     /**

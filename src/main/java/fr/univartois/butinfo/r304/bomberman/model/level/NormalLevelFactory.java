@@ -48,7 +48,7 @@ public class NormalLevelFactory implements ILevelFactory {
             }
 
             // Décorateur pour ajouter des points de vie à l'ennemi
-            EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, game, enemy);
+            EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(2, game, enemy);
 
             enemies.add(decoratedEnemy);
         }
