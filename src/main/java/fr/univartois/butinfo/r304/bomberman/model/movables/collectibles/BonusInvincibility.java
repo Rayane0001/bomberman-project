@@ -1,11 +1,10 @@
-package fr.univartois.butinfo.r304.bomberman.model.collectibles;
+package fr.univartois.butinfo.r304.bomberman.model.movables.collectibles;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
-import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 /**
  * La classe {@link BonusInvincibility} représente un bonus qui rend le joueur invincible temporairement.
@@ -59,7 +58,6 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
      */
     @Override
     public void explode() {
-        game.removeMovable(this); // Supprime le bonus de la carte.
     }
 
     /**
@@ -68,6 +66,11 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
     @Override
     public void hitEnemy() {
         game.removeMovable(this); // Supprime le bonus de la carte.
+    }
+
+    @Override
+    public void hitBonus(ICollectible collectible) {
+        // ça n'arrive pas
     }
 
     /**
@@ -91,5 +94,6 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
                 e.printStackTrace();
             }
         }).start();
+        this.onCollected();
     }
 }

@@ -2,10 +2,11 @@ package fr.univartois.butinfo.r304.bomberman.model.movables;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusBomb;
-import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusHealth;
-import fr.univartois.butinfo.r304.bomberman.model.collectibles.BonusInvincibility;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusBomb;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusHealth;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusInvincibility;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.IntegerBinding;
@@ -131,23 +132,14 @@ public class Player extends AbstractMovable {
     }
 
     @Override
+    public void hitBonus(ICollectible collectible) {
+        collectible.applyEffect(this);
+    }
+
+    @Override
     public void collidedWith(IMovable other) {
 
     }
-
-    public void collidedWith(BonusBomb other) {
-        this.addBomb(other.getBomb(this));
-        other.onCollected();
-    }
-    public void collidedWith(BonusInvincibility bonus) {
-        bonus.onCollected();
-        bonus.applyEffect(this);
-    }
-    public void collidedWith(BonusHealth bonus) {
-        bonus.onCollected();
-        bonus.applyEffect(this);
-    }
-
     // Méthode pour changer temporairement l'apparence (invulnérable)
     public void setTemporaryInvulnerableAppearance() {
         setSprite(invulnerableAppearance);

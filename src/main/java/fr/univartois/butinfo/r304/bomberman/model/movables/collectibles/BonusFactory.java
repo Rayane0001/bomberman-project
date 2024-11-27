@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.bomberman.model.collectibles;
+package fr.univartois.butinfo.r304.bomberman.model.movables.collectibles;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;

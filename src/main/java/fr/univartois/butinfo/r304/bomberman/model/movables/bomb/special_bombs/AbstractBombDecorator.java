@@ -4,6 +4,7 @@ import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import javafx.beans.property.BooleanProperty;
@@ -210,5 +211,10 @@ public abstract class AbstractBombDecorator implements IBomb {
     @Override
     public void setExplosionSize(int size) {
         bomb.setExplosionSize(size);
+    }
+
+    @Override
+    public void hitBonus(ICollectible collectible) {
+        // chepas mais c'est pas important
     }
 }

@@ -2,7 +2,7 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.bomb;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
@@ -169,12 +169,12 @@ public class Bomb extends AbstractMovable implements IBomb{
                 ICollectible bonus = replace.getBonus(); // Récupérer le bonus généré
 
                 if (bonus != null) {
-                    // Remplacer le mur détruit par un bonus.
-                    currentCell.replaceBy(new Cell(bonus));
-                } else {
-                    // Si aucun bonus, on remplace simplement par un sol.
-                    currentCell.replaceBy(new Cell(spriteStore.getSprite("lawn")));
+                    // ajouter le bonus contenu dans le mur au jeu
+                    game.addMovable(bonus);
                 }
+
+                currentCell.replaceBy(new Cell(spriteStore.getSprite("lawn")));
+
             } else {
                 // Si le mur n'est pas détruit complètement, on garde l'état suivant du mur.
                 currentCell.replaceBy(new Cell(replace));
@@ -194,6 +194,11 @@ public class Bomb extends AbstractMovable implements IBomb{
     @Override
     public void hitEnemy() {
 
+    }
+
+    @Override
+    public void hitBonus(ICollectible collectible) {
+        //collectible.onCollected(); // en vrai on à pas décidé de ce qu'on faisait si on pose une bombe sur un bonus mais normalement ça n'arrive pas
     }
 
     public void drop(Cell cell) {

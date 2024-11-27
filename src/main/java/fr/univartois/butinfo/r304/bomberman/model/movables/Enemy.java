@@ -2,6 +2,7 @@ package fr.univartois.butinfo.r304.bomberman.model.movables;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.strategy.MovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
@@ -77,6 +78,11 @@ public class Enemy extends AbstractMovable {
   @Override
   public void hitEnemy() {
     // Comportement défini si nécessaire
+  }
+
+  @Override
+  public void hitBonus(ICollectible collectible) {
+    // c'est géré dans la classe du bonus
   }
 
   /**

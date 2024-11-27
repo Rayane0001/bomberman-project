@@ -1,35 +1,25 @@
-package fr.univartois.butinfo.r304.bomberman.model.collectibles;
+package fr.univartois.butinfo.r304.bomberman.model.movables.collectibles;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
-import fr.univartois.butinfo.r304.bomberman.model.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
-import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
-
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Random;
 
 /**
- * La classe {@link BonusBomb} représente un bonus qui augmente le nombre de bombes que le joueur peut poser.
+ * La classe {@link BonusHealth} représente un bonus qui augmente la santé du joueur.
  */
-public class BonusBomb extends AbstractMovable implements ICollectible {
-
-    public Random random = new Random();
+public class BonusHealth extends AbstractMovable implements ICollectible {
 
     /**
-     * Crée une nouvelle instance de BonusBomb.
+     * Crée une nouvelle instance de BonusHealth.
      *
-     * @param game Le jeu dans lequel ce bonus existe.
+     * @param game      Le jeu dans lequel ce bonus existe.
      * @param xPosition La position initiale en x du bonus.
      * @param yPosition La position initiale en y du bonus.
-     * @param sprite Le sprite représentant le bonus.
+     * @param sprite    Le sprite représentant le bonus.
      */
-    public BonusBomb(BombermanGame game, double xPosition, double yPosition, Sprite sprite) {
+    public BonusHealth(BombermanGame game, double xPosition, double yPosition, Sprite sprite) {
         super(game, xPosition, yPosition, sprite);
     }
 
@@ -60,7 +50,7 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
      */
     @Override
     public void collidedWith(IMovable other) {
-        other.collidedWith(this);
+        other.hitBonus(this);
     }
 
     /**
@@ -68,7 +58,6 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
      */
     @Override
     public void explode() {
-        game.removeMovable(this); // Supprime le bonus de la carte.
     }
 
     /**
@@ -79,18 +68,18 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
         game.removeMovable(this); // Supprime le bonus de la carte.
     }
 
+    @Override
+    public void hitBonus(ICollectible collectible) {
+        //ça n'arrive pas
+    }
+
     /**
-     * Retourne une nouvelle bombe pour un joueur spécifique.
+     * Applique l'effet de régénération de santé à un joueur.
      *
-     * @param player Le joueur qui collecte ce bonus.
-     * @return Une nouvelle instance de bombe.
+     * @param player Le joueur qui collecte le bonus.
      */
-    public List<IBomb> getBomb(Player player) {
-        LinkedList<IBomb> bombs = new LinkedList<>();// Liste des bombes qui devront être ajoutées à la carte.>
-        int nbBombs = random.nextInt(12) + 3;
-        for (int i = 0; i <  + nbBombs ; i++) {
-            bombs.add(new Bomb(game, player.getX(), player.getY(), 3));
-        }
-        return bombs;
+    public void applyEffect(Player player) {
+        player.getLivesProperty().set(player.getLives() + 2); // Augmente la santé du joueur de 2.
+        this.onCollected();
     }
 }

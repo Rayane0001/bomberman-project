@@ -16,7 +16,6 @@
 
 package fr.univartois.butinfo.r304.bomberman.model.map;
 
-import fr.univartois.butinfo.r304.bomberman.model.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.beans.property.ObjectProperty;
@@ -51,9 +50,6 @@ public final class Cell {
      * La propriété contenant le mur présent sur cette cellule sur la carte.
      */
     private final ObjectProperty<Wall> wallProperty = new SimpleObjectProperty<>();
-
-    private final ObjectProperty<ICollectible> collectibleProperty = new SimpleObjectProperty<>(); // Nouvelle propriété pour les bonus
-
     /**
      * Crée une nouvelle instance de Cell.
      * La cellule créée est initialement vide.
@@ -73,12 +69,6 @@ public final class Cell {
      */
     public Cell(Sprite sprite) {
         this.spriteProperty.set(sprite);
-    }
-
-    // Constructeur pour gérer les bonus
-    public Cell(ICollectible collectible) {
-        this.collectibleProperty.set(collectible);
-        this.spriteProperty.set(collectible.getSprite()); // Assurez-vous que le bonus a un sprite associé.
     }
 
     /**
@@ -116,14 +106,6 @@ public final class Cell {
      */
     public int getWidth() {
         return spriteProperty.get().getWidth();
-    }
-
-    public ICollectible getCollectible() {
-        return collectibleProperty.get();
-    }
-
-    public ObjectProperty<ICollectible> getCollectibleProperty() {
-        return collectibleProperty;
     }
 
     /**
@@ -189,8 +171,6 @@ public final class Cell {
      */
     public void replaceBy(Cell cell) {
         spriteProperty.set(cell.getSprite());
-        wallProperty.set(cell.getWall());
-        collectibleProperty.set(cell.getCollectible()); // Remplacer aussi le bonus.
+        wallProperty.set(cell.getWall());// Remplacer aussi le bonus.
     }
-
 }
