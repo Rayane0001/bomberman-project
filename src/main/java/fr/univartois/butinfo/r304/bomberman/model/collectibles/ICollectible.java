@@ -11,7 +11,4 @@ public interface ICollectible {
      * Action à effectuer lorsque l'objet est collecté.
      */
     void onCollected();
-
-    // Chaque bonus doit avoir un sprite associé
-    Sprite getSprite();
 }

@@ -24,8 +24,6 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
         super(game, xPosition, yPosition, sprite);
     }
 
-    private final SpriteStore spriteStore = SpriteStore.getInstance();
-
     /**
      * Actions effectuées lorsque le bonus est collecté par un joueur.
      */
@@ -93,11 +91,5 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
                 e.printStackTrace();
             }
         }).start();
-    }
-
-    @Override
-    public Sprite getSprite() {
-        // Retourne le sprite associé au bonus de bombe
-        return spriteStore.getSprite("invincibility_bonus");
     }
 }

@@ -24,8 +24,6 @@ public class BonusHealth extends AbstractMovable implements ICollectible {
         super(game, xPosition, yPosition, sprite);
     }
 
-    private final SpriteStore spriteStore = SpriteStore.getInstance();
-
     /**
      * Actions effectuées lorsque le bonus est collecté par un joueur.
      */
@@ -79,11 +77,5 @@ public class BonusHealth extends AbstractMovable implements ICollectible {
      */
     public void applyEffect(Player player) {
         player.getLivesProperty().set(player.getLives() + 2); // Augmente la santé du joueur de 2.
-    }
-
-    @Override
-    public Sprite getSprite() {
-        // Retourne le sprite associé au bonus de bombe
-        return spriteStore.getSprite("health_bonus");
     }
 }

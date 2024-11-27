@@ -14,6 +14,8 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.util.List;
+
 /**
  * La classe {@link Player} représente le personnage joueur dans le jeu.
  * Elle gère les points de vie, le score, les bombes et l'état temporaire d'invulnérabilité du joueur.
@@ -76,6 +78,11 @@ public class Player extends AbstractMovable {
         bombs.add(bomb);
     }
 
+    public void addBomb(List<IBomb> bomb) {
+        bombs.addAll(bomb);
+    }
+
+
     public ObservableList<IBomb> getBombs() {
         return bombs;
     }
@@ -129,8 +136,8 @@ public class Player extends AbstractMovable {
     }
 
     public void collidedWith(BonusBomb other) {
-        other.onCollected();
         this.addBomb(other.getBomb(this));
+        other.onCollected();
     }
     public void collidedWith(BonusInvincibility bonus) {
         bonus.onCollected();
