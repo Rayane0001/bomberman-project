@@ -50,7 +50,7 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
      */
     @Override
     public void collidedWith(IMovable other) {
-        other.collidedWith(this);
+        other.hitBonus(this);
     }
 
     /**
@@ -79,8 +79,9 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
      * @param player Le joueur qui collecte le bonus.
      */
     public void applyEffect(Player player) {
+        this.onCollected();
         // Empêche les dégâts immédiatement après
-        player.setLastHitTime(System.currentTimeMillis() - Player.getCooldownTime());
+        player.setLastHitTime(System.currentTimeMillis());
 
         // Change temporairement l'apparence pour indiquer l'invulnérabilité
         player.setTemporaryInvulnerableAppearance();
@@ -88,12 +89,12 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
         // Restaure l'apparence originale après la période d'invulnérabilité
         new Thread(() -> {
             try {
-                Thread.sleep(Player.getCooldownTime());
+                Thread.sleep(Player.getCooldownTime() * 2L);
                 player.restoreOriginalAppearance();
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                //
             }
         }).start();
-        this.onCollected();
+
     }
 }

@@ -2,12 +2,10 @@ package fr.univartois.butinfo.r304.bomberman.model.movables;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusHealth;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusInvincibility;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
+import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.IntegerBinding;
 import javafx.beans.property.IntegerProperty;
@@ -30,8 +28,11 @@ public class Player extends AbstractMovable {
     private long lastHitTime = 0; // Timestamp pour le dernier coup pris
     private static final int COOLDOWN_TIME = 3000; // Durée d'invulnérabilité en ms
 
-    private final Sprite originalAppearance;
-    private final Sprite invulnerableAppearance;
+    public SpriteStore spriteStore = SpriteStore.getInstance();
+
+    private final Sprite originalAppearance = spriteStore.getSprite("guy");
+    private final Sprite hurtAppearance = spriteStore.getSprite("guy-hurt");
+    private final Sprite invulnerableAppearance = spriteStore.getSprite("punker");
 
     /**
      * Crée une nouvelle instance de {@link Player}.
@@ -39,13 +40,9 @@ public class Player extends AbstractMovable {
      * @param game               Le jeu auquel appartient le joueur.
      * @param xPosition          La position initiale en x.
      * @param yPosition          La position initiale en y.
-     * @param sprite             Apparence normale du joueur.
-     * @param invulnerableSprite Apparence du joueur en état d'invulnérabilité.
      */
-    public Player(BombermanGame game, double xPosition, double yPosition, Sprite sprite, Sprite invulnerableSprite) {
-        super(game, xPosition, yPosition, sprite);
-        this.originalAppearance = sprite;
-        this.invulnerableAppearance = invulnerableSprite;
+    public Player(BombermanGame game, double xPosition, double yPosition) {
+        super(game, xPosition, yPosition, SpriteStore.getInstance().getSprite("guy"));
         this.score = new SimpleIntegerProperty(0);
         this.lives = new SimpleIntegerProperty(3);
     }
@@ -150,6 +147,11 @@ public class Player extends AbstractMovable {
         setSprite(originalAppearance);
     }
 
+    //Quand le personnage est blessé
+    public void setHurtAppearance() {
+        setSprite(hurtAppearance);
+    }
+
     /**
      * Applique des dommages au joueur en fonction de son invulnérabilité temporaire.
      */
@@ -160,7 +162,7 @@ public class Player extends AbstractMovable {
         if (currentTime - lastHitTime >= COOLDOWN_TIME) {
             decreaseLives(1);
             lastHitTime = currentTime; // Redémarre le cooldown
-            setSprite(invulnerableAppearance); // Change d'apparence
+            setSprite(hurtAppearance); // Change d'apparence
 
             // Remet l'apparence originale après le cooldown
             new Thread(() -> {
@@ -168,7 +170,7 @@ public class Player extends AbstractMovable {
                     Thread.sleep(COOLDOWN_TIME);
                     setSprite(originalAppearance);
                 } catch (InterruptedException e) {
-                    e.printStackTrace();
+                    //
                 }
             }).start();
         }
