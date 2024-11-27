@@ -2,8 +2,8 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
 
 import java.util.Random;
 
@@ -42,7 +42,7 @@ public class ChaseMovementStrategy implements MovementStrategy {
      * @param enemy L'ennemi dont le mouvement doit être calculé.
      */
     @Override
-    public void calculateMovement(Enemy enemy) {
+    public void calculateMovement(IEnemy enemy) {
         double horizontalSpeed = 0;
         double verticalSpeed = 0;
         boolean moved;
@@ -93,7 +93,7 @@ public class ChaseMovementStrategy implements MovementStrategy {
      * @param primaryDirection La direction initiale (horizontal ou vertical).
      * @return {@code true} si un mouvement alternatif est possible, sinon {@code false}.
      */
-    private boolean tryAlternativeDirections(Enemy enemy, String primaryDirection) {
+    private boolean tryAlternativeDirections(IEnemy enemy, String primaryDirection) {
         double horizontalSpeed = 0;
         double verticalSpeed = 0;
 

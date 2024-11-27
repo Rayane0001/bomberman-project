@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy;
 
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
+
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
 
 public interface MovementStrategy {
 
@@ -9,5 +10,5 @@ public interface MovementStrategy {
      *
      * @param enemy L'ennemi pour lequel on calcule les vitesses.
      */
-    void calculateMovement(Enemy enemy);
+    void calculateMovement(IEnemy enemy);
 }

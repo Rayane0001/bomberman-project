@@ -1,12 +1,13 @@
 package fr.univartois.butinfo.r304.bomberman.model.map;
 
-import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.State;
+import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.AbstractWallState;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
+import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IntactWallState;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 public class RandomMapGenerator extends MapGeneratorDecorator {
 
-    public static final State DEFAULT_WALL_STATE = State.INTACT;
+    public static final AbstractWallState DEFAULT_WALL_STATE = new IntactWallState();
     private final SpriteStore spriteStore = SpriteStore.getInstance();
 
     @Override

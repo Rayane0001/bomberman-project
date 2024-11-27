@@ -2,7 +2,7 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
 
 import java.util.Random;
 
@@ -36,7 +36,7 @@ public class RandomMovementStrategy implements MovementStrategy {
      * @param enemy L'ennemi dont le mouvement doit être calculé.
      */
     @Override
-    public void calculateMovement(Enemy enemy) {
+    public void calculateMovement(IEnemy enemy) {
         double horizontalSpeed;
         double verticalSpeed;
 

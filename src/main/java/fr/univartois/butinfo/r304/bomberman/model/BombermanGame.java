@@ -16,9 +16,6 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.EnemyHPDecorator;
-
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -26,16 +23,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.level.ILevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.map.*;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.HorizontalBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.LargeBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.VerticalBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.ChaseMovementStrategy;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.RandomMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -212,7 +202,7 @@ public final class BombermanGame {
         clearAllMovables();
 
         // Création et placement du joueur sur la carte.
-        player = new Player(this, PLAYER_INITIAL_X, PLAYER_INITIAL_Y);
+        player = new Player(this, PLAYER_INITIAL_X, PLAYER_INITIAL_Y, levelFactory.getLife());
 
         // Ajout du joueur dans la liste des objets pouvant se déplacer
         movableObjects.add(player);
@@ -227,25 +217,6 @@ public final class BombermanGame {
         for (IEnemy enemy : enemies) {
             spawnMovable(enemy);
         }
-
-        // Création des ennemis avec des stratégies de déplacement
-        /*
-        for (int i = 0; i < nbEnemies; i++) {
-            Enemy enemy = new Enemy(this, 0, 0, spriteStore.getSprite("goblin"));
-
-            if (i % 2 == 0) {
-                // Ennemi avec mouvement aléatoire
-                enemy.setMovementStrategy(new RandomMovementStrategy(5, this)); // Ajuste le 5 selon le pourcentage souhaité de changement de direction
-            } else {
-                // Ennemi agressif
-                enemy.setMovementStrategy(new ChaseMovementStrategy(player, this));
-            }
-
-            // Décorateur pour ajouter des points de vie à l'ennemi
-            EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, this, enemy);
-            movableObjects.add(decoratedEnemy);
-            spawnMovable(decoratedEnemy);
-        }*/
     }
 
     /**
@@ -422,6 +393,7 @@ public final class BombermanGame {
         if (remainingEnemies == 0) {
             // Tous les ennemis ont été tués : la partie est terminée.
             gameOver("YOU WIN!");
+            levelFactory = levelFactory.nextBombermanGameFactory();
         }
     }
 

@@ -1,11 +1,7 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.enemy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
-import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.view.Sprite;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.ObjectProperty;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 
 public class EnemyHPDecorator extends AbstractEnemyHPDecorator {
   private long lastHitTime = 0; // Timestamp pour le cooldown de collision
@@ -33,5 +29,10 @@ public class EnemyHPDecorator extends AbstractEnemyHPDecorator {
   @Override
   public void explode() {
     decreaseHp();
+  }
+
+  @Override
+  public void hitBonus(ICollectible collectible) {
+    //
   }
 }
