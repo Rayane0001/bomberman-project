@@ -2,7 +2,7 @@ package fr.univartois.butinfo.r304.bomberman.model.level;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.map.IMapGenerator;
-import fr.univartois.butinfo.r304.bomberman.model.map.MapCroixGenerator;
+import fr.univartois.butinfo.r304.bomberman.model.map.generator.MazeMapGenerator;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.HorizontalBomb;
@@ -28,7 +28,7 @@ public class HardLevelFactory implements ILevelFactory {
 
     final int nbEnemies = 5;
     private final BombermanGame game;
-    private final IMapGenerator mapGenerator = new MapCroixGenerator();
+    private final IMapGenerator mapGenerator = new MazeMapGenerator();
     public Random random = new Random();
 
     public HardLevelFactory(BombermanGame game) {

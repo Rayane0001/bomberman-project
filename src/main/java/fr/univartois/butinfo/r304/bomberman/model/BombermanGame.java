@@ -379,7 +379,6 @@ public final class BombermanGame {
      *
      */
     public void enemyIsDead(IMovable enemy) {
-        System.out.println("ok");
         // Mettre à jour le score du joueur (exemple : +100 points par ennemi).
         player.addScore(100);
 

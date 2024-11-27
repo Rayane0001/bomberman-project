@@ -40,8 +40,6 @@ public class Player extends AbstractMovable {
      * @param game               Le jeu auquel appartient le joueur.
      * @param xPosition          La position initiale en x.
      * @param yPosition          La position initiale en y.
-     * @param sprite             Apparence normale du joueur.
-     * @param invulnerableSprite Apparence du joueur en état d'invulnérabilité.
      */
     public Player(BombermanGame game, double xPosition, double yPosition, int lives) {
         super(game, xPosition, yPosition, SpriteStore.getInstance().getSprite("guy"));
@@ -97,10 +95,6 @@ public class Player extends AbstractMovable {
 
     public int getScore() {
         return score.get();
-    }
-
-    public void increaseScore(int points) {
-        this.score.set(this.score.get() + points);
     }
 
     public int getLives() {

@@ -2,7 +2,7 @@ package fr.univartois.butinfo.r304.bomberman.model.level;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.map.IMapGenerator;
-import fr.univartois.butinfo.r304.bomberman.model.map.RandomMapGenerator;
+import fr.univartois.butinfo.r304.bomberman.model.map.generator.RandomMapGenerator;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs.LargeBomb;
