@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.r304.bomberman.model;
 
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
@@ -36,5 +37,9 @@ public abstract class MovableHPDecorator implements IMovable {
 
   public IMovable getMovable() {
     return movable;
+  }
+
+  public void hitBonus(ICollectible collectible) {
+    // chepas
   }
 }

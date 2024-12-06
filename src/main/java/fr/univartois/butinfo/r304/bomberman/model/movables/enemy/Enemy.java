@@ -1,8 +1,10 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables;
+package fr.univartois.butinfo.r304.bomberman.model.movables.enemy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.movables.strategy.MovementStrategy;
+import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.MovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
 /**
@@ -13,7 +15,7 @@ import fr.univartois.butinfo.r304.bomberman.view.Sprite;
  * Un ennemi peut entrer en collision avec d'autres objets mobiles et être détruit par une explosion.
  * </p>
  */
-public class Enemy extends AbstractMovable {
+public class Enemy extends AbstractMovable implements IEnemy {
 
   /**
    * La stratégie de mouvement de cet ennemi.
@@ -77,6 +79,11 @@ public class Enemy extends AbstractMovable {
   @Override
   public void hitEnemy() {
     // Comportement défini si nécessaire
+  }
+
+  @Override
+  public void hitBonus(ICollectible collectible) {
+    // c'est géré dans la classe du bonus
   }
 
   /**

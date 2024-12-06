@@ -16,7 +16,7 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
@@ -207,6 +207,11 @@ public interface IMovable {
      * Informe cet objet qu'il a touché un ennemi.
      */
     void hitEnemy();
+
+    /**
+     * Informe cet objet qu'il a touché un bonus.
+     */
+    void hitBonus(ICollectible collectible);
 
     /**
      * Donne l'objet réel qui implémente cette interface.

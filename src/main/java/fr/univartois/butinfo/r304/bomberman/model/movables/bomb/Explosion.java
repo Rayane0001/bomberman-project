@@ -3,6 +3,8 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.bomb;
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -12,7 +14,7 @@ public class Explosion extends AbstractMovable {
 
     public static final long EXPLOSION_DURATION = 200; // 0,2 secondes
     private final long explosionBegin;
-    public static final SpriteStore spriteStore = new SpriteStore();
+    public static final SpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Crée une nouvelle instance de l'objet Explosion.
@@ -81,10 +83,15 @@ public class Explosion extends AbstractMovable {
 
     /**
      * Méthode appelée lorsque cette explosion touche un ennemi.
-     * Dans cette implémentation, ne fait rien. C'est fait dans la classe {@link fr.univartois.butinfo.r304.bomberman.model.movables.Enemy}
+     * Dans cette implémentation, ne fait rien. C'est fait dans la classe {@link Enemy}
      */
     @Override
     public void hitEnemy() {
+    }
+
+    @Override
+    public void hitBonus(ICollectible collectible) {
+        // TODO faire exploser le bonus mais pas la première fois
     }
 
     /**

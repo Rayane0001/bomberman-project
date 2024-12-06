@@ -50,7 +50,6 @@ public final class Cell {
      * La propriété contenant le mur présent sur cette cellule sur la carte.
      */
     private final ObjectProperty<Wall> wallProperty = new SimpleObjectProperty<>();
-
     /**
      * Crée une nouvelle instance de Cell.
      * La cellule créée est initialement vide.
@@ -172,7 +171,6 @@ public final class Cell {
      */
     public void replaceBy(Cell cell) {
         spriteProperty.set(cell.getSprite());
-        wallProperty.set(cell.getWall());
+        wallProperty.set(cell.getWall());// Remplacer aussi le bonus.
     }
-
 }

@@ -4,8 +4,8 @@ import fr.univartois.butinfo.r304.bomberman.model.map.walls.IWallState;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
-abstract class AbstractWallState implements IWallState {
-    public static final SpriteStore sp = new SpriteStore();
+public abstract class AbstractWallState implements IWallState {
+    public static final SpriteStore sp = SpriteStore.getInstance();
     protected Sprite sprite;
 
     protected AbstractWallState(String identifier) {

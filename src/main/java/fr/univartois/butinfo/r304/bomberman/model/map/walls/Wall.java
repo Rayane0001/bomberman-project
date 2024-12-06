@@ -16,6 +16,9 @@
 
 package fr.univartois.butinfo.r304.bomberman.model.map.walls;
 
+import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusFactory;
+import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.*;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
@@ -36,34 +39,20 @@ public final class Wall {
      */
     private Sprite sprite;
     private IWallState state;
+    private ICollectible bonus; // Le bonus associé au mur, peut être null.
 
     /**
      * Crée une nouvelle instance de Wall.
      *
      * @param state l'état du mur
      */
-    public Wall(State state) {
-        switch (state) {
-            case INDESTRUCTIBLE:
-                this.state = new IndestructibleWallState();
-                break;
-            case INTACT:
-                this.state = new IntactWallState();
-                break;
-            case DEGRADED:
-                this.state = new DegradedWallState();
-                break;
-            case BROKEN:
-                this.state = new BrokenWallState();
-                break;
-            default:
-                this.state = new IntactWallState();
-        }
+    public Wall(IWallState state) {
+        this.state = state;
         this.sprite = this.state.getSprite();
     }
 
     public Wall() {
-        this(State.INTACT);
+        this(new IntactWallState());
     }
 
     /**
@@ -88,5 +77,15 @@ public final class Wall {
 
     public IWallState getState() {
         return state;
+    }
+
+    // Génère un bonus aléatoire lorsqu'un mur est détruit
+    public void generateBonus(BombermanGame game, double x, double y) {
+        this.bonus = BonusFactory.generateRandomBonus(game, x, y);
+    }
+
+    // Retourne le bonus associé au mur (si disponible)
+    public ICollectible getBonus() {
+        return bonus;
     }
 }
