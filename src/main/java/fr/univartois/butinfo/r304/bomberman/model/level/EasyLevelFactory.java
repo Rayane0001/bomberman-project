@@ -21,7 +21,7 @@ public class EasyLevelFactory implements ILevelFactory {
      */
     public static final int DEFAULT_BOMBS = 300;
 
-    final int nbEnemies = 3;
+    static final int NB_ENEMIES = 3;
     private final BombermanGame game;
     private final IMapGenerator mapGenerator = new SecretMapGenerator();
 
@@ -33,13 +33,9 @@ public class EasyLevelFactory implements ILevelFactory {
     public List<IEnemy> createEnemy(Player player) {
         List<IEnemy> enemies = new ArrayList<>();
 
-        for (int i = 0; i < nbEnemies; i++) {
+        for (int i = 0; i < NB_ENEMIES; i++) {
             Enemy enemy = new Enemy(game, 0, 0, SpriteStore.getInstance().getSprite("goblin"));
             enemy.setMovementStrategy(new RandomMovementStrategy(2, game)); // Ajuste le 5 selon le pourcentage souhaité de changement de direction
-
-            // Décorateur pour ajouter des points de vie à l'ennemi
-            //EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, game, enemy);
-
             enemies.add(enemy);
         }
         return enemies;
@@ -62,16 +58,6 @@ public class EasyLevelFactory implements ILevelFactory {
         for (int i = 0; i < DEFAULT_BOMBS; i++) {
             player.addBomb(new Bomb(game, player.getXPosition(), player.getYPosition(), BOMB_SIZE));
         }
-        /*
-        player.addBomb(new HorizontalBomb(new Bomb(game, player.getXPosition(), player.getYPosition())));
-        // ajoute une bombe verticale
-        player.addBomb(new VerticalBomb(new Bomb(game, player.getXPosition(), player.getYPosition())));
-        // ajoute une bombe normale avec pour taille par défaut 3
-
-
-        // ajoute une grosse bombe (taille par défaut 8)
-        player.addBomb(new LargeBomb(new Bomb(game, player.getXPosition(), player.getYPosition(), 0)));
-        */
     }
 
     @Override
@@ -81,6 +67,6 @@ public class EasyLevelFactory implements ILevelFactory {
 
     @Override
     public int getNbEnemies() {
-        return nbEnemies;
+        return NB_ENEMIES;
     }
 }

@@ -25,10 +25,10 @@ public class NormalLevelFactory implements ILevelFactory {
      */
     public static final int DEFAULT_BOMBS = 50;
 
-    final int nbEnemies = 4;
+    static final  int NB_ENEMIES = 4;
     private final BombermanGame game;
     private final IMapGenerator mapGenerator = new RandomMapGenerator();
-    public Random random = new Random();
+    public static final Random random = new Random();
 
     public NormalLevelFactory(BombermanGame game) {
         this.game = game;
@@ -38,7 +38,7 @@ public class NormalLevelFactory implements ILevelFactory {
     public List<IEnemy> createEnemy(Player player) {
         List<IEnemy> enemies = new ArrayList<>();
 
-        for (int i = 0; i < nbEnemies; i++) {
+        for (int i = 0; i < NB_ENEMIES; i++) {
             Enemy enemy = new Enemy(game, 0, 0, SpriteStore.getInstance().getSprite("goblin"));
             if (random.nextInt(100) < 80) {
                 enemy.setMovementStrategy(new RandomMovementStrategy(4, game));
@@ -59,7 +59,7 @@ public class NormalLevelFactory implements ILevelFactory {
 
     @Override
     public ILevelFactory nextBombermanGameFactory() {
-        return new HardLevelFactory(game);
+        return new IntermediateLevelFactory(game);
     }
 
     @Override
@@ -82,6 +82,6 @@ public class NormalLevelFactory implements ILevelFactory {
 
     @Override
     public int getNbEnemies() {
-        return nbEnemies;
+        return NB_ENEMIES;
     }
 }

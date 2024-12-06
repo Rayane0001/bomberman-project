@@ -26,10 +26,10 @@ public class HardLevelFactory implements ILevelFactory {
      */
     public static final int DEFAULT_BOMBS = 30;
 
-    final int nbEnemies = 5;
+    static final int NB_ENEMIES = 5;
     private final BombermanGame game;
     private final IMapGenerator mapGenerator = new MazeMapGenerator();
-    public Random random = new Random();
+    public static final Random random = new Random();
 
     public HardLevelFactory(BombermanGame game) {
         this.game = game;
@@ -39,7 +39,7 @@ public class HardLevelFactory implements ILevelFactory {
     public List<IEnemy> createEnemy(Player player) {
         List<IEnemy> enemies = new ArrayList<>();
 
-        for (int i = 0; i < nbEnemies; i++) {
+        for (int i = 0; i < NB_ENEMIES; i++) {
             Enemy enemy = new Enemy(game, 0, 0, SpriteStore.getInstance().getSprite("goblin"));
             if (random.nextInt(100) < 60) {
                 enemy.setMovementStrategy(new RandomMovementStrategy(4, game));
@@ -84,6 +84,6 @@ public class HardLevelFactory implements ILevelFactory {
 
     @Override
     public int getNbEnemies() {
-        return nbEnemies;
+        return NB_ENEMIES;
     }
 }
