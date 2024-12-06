@@ -18,6 +18,4 @@ public interface IBomb extends IMovable {
 
     void setTimeWhenDropped(long time);
 
-    long getTimeWhenDropped();
-
 }

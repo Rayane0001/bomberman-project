@@ -23,7 +23,7 @@ public abstract class AbstractBombDecorator implements IBomb {
     protected Bomb bomb; // the decorated Bomb
     private long timeWhenDropped; //We don't drop the decorated bomb, so we need it
 
-    public AbstractBombDecorator(Bomb bomb) {
+    protected AbstractBombDecorator(Bomb bomb) {
         this.bomb = bomb;
     }
 
@@ -73,11 +73,6 @@ public abstract class AbstractBombDecorator implements IBomb {
     @Override
     public void setTimeWhenDropped(long time) {
         this.timeWhenDropped = time;
-    }
-
-    @Override
-    public long getTimeWhenDropped() {
-        return this.timeWhenDropped;
     }
 
     @Override
@@ -215,6 +210,6 @@ public abstract class AbstractBombDecorator implements IBomb {
 
     @Override
     public void hitBonus(ICollectible collectible) {
-        // chepas mais c'est pas important
+        //
     }
 }
