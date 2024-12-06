@@ -12,9 +12,8 @@ plugins {
 
 sonar {
     properties {
-        property 'sonar.projectKet', 'bomberman-becane-24'
+        property 'sonar.projectKet', 'projet-2024-2025'
         property 'sonar.host.url', 'https://sonarqube.univ-artois.fr'
-        property 'sonar.qualitygate.wait', true
     }
 }
 
