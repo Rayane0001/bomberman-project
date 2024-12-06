@@ -5,6 +5,7 @@ import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -14,7 +15,7 @@ public class Explosion extends AbstractMovable {
 
     public static final long EXPLOSION_DURATION = 200; // 0,2 seconde
     private final long explosionBegin;
-    public static final SpriteStore spriteStore = SpriteStore.getInstance();
+    public static final ISpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Crée une nouvelle instance de l'objet Explosion.

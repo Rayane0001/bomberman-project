@@ -5,11 +5,12 @@ import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
 import fr.univartois.butinfo.r304.bomberman.model.map.IMapGenerator;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IndestructibleWallState;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 public class DefaultMapGenerator implements IMapGenerator {
 
-    private final SpriteStore spriteStore = SpriteStore.getInstance();
+    private final ISpriteStore spriteStore = SpriteStore.getInstance();
 
     @Override
     public void fillMap(GameMap map) {

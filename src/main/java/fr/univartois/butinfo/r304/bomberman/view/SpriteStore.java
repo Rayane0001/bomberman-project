@@ -1,6 +1,6 @@
 /**
  * Ce logiciel est distribué à des fins éducatives.
- *
+ * <br/>
  * Il est fourni "tel quel", sans garantie d’aucune sorte, explicite
  * ou implicite, notamment sans garantie de qualité marchande, d’adéquation
  * à un usage particulier et d’absence de contrefaçon.
@@ -9,7 +9,7 @@
  * soit dans le cadre d’un contrat, d’un délit ou autre, en provenance de,
  * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
  * d’autres éléments du logiciel.
- *
+ * <br/>
  * (c) 2022-2024 Romain Wallon - Université d'Artois.
  * Tous droits réservés.
  */
@@ -32,20 +32,17 @@ import javafx.scene.image.Image;
  * @version 0.1.0
  */
 public final class SpriteStore implements ISpriteStore {
-    private static SpriteStore instance;
+
+    private static final ISpriteStore INSTANCE = new SpriteStore();
 
     private SpriteStore() {}
 
-
-   /**
-   * Retourne l'instance singleton de SpriteStore.
-   * @return L'instance de SpriteStore.
-   */
-    public static SpriteStore getInstance() {
-        if (instance == null) {
-            instance = new SpriteStore();
-        }
-        return instance;
+    /**
+     * Retourne l'instance singleton de SpriteStore.
+     * @return L'instance de SpriteStore.
+     */
+    public static ISpriteStore getInstance() {
+        return INSTANCE;
     }
 
     /**
@@ -87,10 +84,11 @@ public final class SpriteStore implements ISpriteStore {
     private Image loadImage(String name) {
         try {
             URL urlImage = getClass().getResource("sprites/" + name + ".png");
+            assert urlImage != null;
             return new Image(urlImage.toExternalForm(), getSpriteSize(), getSpriteSize(), true, true);
 
         } catch (NullPointerException | IllegalArgumentException e) {
-            throw new NoSuchElementException("Could not load image " + name, e);
+            throw new NoSuchElementException("Image not found: sprites/" + name + ".png", e);
         }
     }
 

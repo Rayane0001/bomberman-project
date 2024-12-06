@@ -6,6 +6,7 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollect
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -17,7 +18,7 @@ import static java.lang.System.currentTimeMillis;
 public class Bomb extends AbstractMovable implements IBomb{
 
     public static final long BOMB_LIFESPAN = 1700; // Durée de vie de 1.7s
-    public static final SpriteStore spriteStore = SpriteStore.getInstance();
+    public static final ISpriteStore spriteStore = SpriteStore.getInstance();
     private int explosionSize;
     private long timeWhenDropped;
 

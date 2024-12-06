@@ -5,6 +5,7 @@ import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import javafx.beans.property.BooleanProperty;
@@ -19,7 +20,7 @@ import static java.lang.System.currentTimeMillis;
  * It implement the interface IBomb that extends the interface IMovable
  */
 public abstract class AbstractBombDecorator implements IBomb {
-    protected SpriteStore spritestore = SpriteStore.getInstance();
+    protected ISpriteStore spritestore = SpriteStore.getInstance();
     protected Bomb bomb; // the decorated Bomb
     private long timeWhenDropped; //We don't drop the decorated bomb, so we need it
 

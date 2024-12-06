@@ -4,6 +4,7 @@ import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import javafx.beans.binding.Bindings;
@@ -28,7 +29,7 @@ public class Player extends AbstractMovable {
     private long lastHitTime = 0; // Timestamp pour le dernier coup pris
     private static final int COOLDOWN_TIME = 3000; // Durée d'invulnérabilité en ms
 
-    static final SpriteStore spriteStore = SpriteStore.getInstance();
+    static final ISpriteStore spriteStore = SpriteStore.getInstance();
 
     private final Sprite originalAppearance = spriteStore.getSprite("guy");
     private final Sprite hurtAppearance = spriteStore.getSprite("guy-hurt");
