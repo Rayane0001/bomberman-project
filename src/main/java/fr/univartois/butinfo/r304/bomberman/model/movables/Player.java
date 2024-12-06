@@ -28,7 +28,7 @@ public class Player extends AbstractMovable {
     private long lastHitTime = 0; // Timestamp pour le dernier coup pris
     private static final int COOLDOWN_TIME = 3000; // Durée d'invulnérabilité en ms
 
-    public SpriteStore spriteStore = SpriteStore.getInstance();
+    static final SpriteStore spriteStore = SpriteStore.getInstance();
 
     private final Sprite originalAppearance = spriteStore.getSprite("guy");
     private final Sprite hurtAppearance = spriteStore.getSprite("guy-hurt");
@@ -131,7 +131,7 @@ public class Player extends AbstractMovable {
 
     @Override
     public void collidedWith(IMovable other) {
-
+        //
     }
     // Méthode pour changer temporairement l'apparence (invulnérable)
     public void setTemporaryInvulnerableAppearance() {
@@ -141,11 +141,6 @@ public class Player extends AbstractMovable {
     // Méthode pour restaurer l'apparence originale
     public void restoreOriginalAppearance() {
         setSprite(originalAppearance);
-    }
-
-    //Quand le personnage est blessé
-    public void setHurtAppearance() {
-        setSprite(hurtAppearance);
     }
 
     /**
@@ -161,19 +156,25 @@ public class Player extends AbstractMovable {
             setSprite(hurtAppearance); // Change d'apparence
 
             // Remet l'apparence originale après le cooldown
-            new Thread(() -> {
+            Thread.ofVirtual().start(() -> {
                 try {
                     Thread.sleep(COOLDOWN_TIME);
                     setSprite(originalAppearance);
                 } catch (InterruptedException e) {
-                    //
+                    Thread.currentThread().interrupt();
                 }
-            }).start();
+            });
+
         }
     }
 
     @Override
     public boolean equals(Object obj) {
         return super.equals(obj);
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
     }
 }
