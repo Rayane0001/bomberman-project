@@ -58,6 +58,7 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
      */
     @Override
     public void explode() {
+        //
     }
 
     /**
@@ -92,9 +93,10 @@ public class BonusInvincibility extends AbstractMovable implements ICollectible 
                 Thread.sleep(Player.getCooldownTime() * 2L);
                 player.restoreOriginalAppearance();
             } catch (InterruptedException e) {
-                //
+                Thread.currentThread().interrupt();
             }
         }).start();
+
 
     }
 }

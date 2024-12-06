@@ -6,6 +6,8 @@ import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import java.util.Random;
 
 public class BonusFactory {
+    private BonusFactory() {}
+
     private static final Random random = new Random();
 
     public static ICollectible generateRandomBonus(BombermanGame game, double x, double y) {
