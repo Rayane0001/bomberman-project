@@ -32,7 +32,7 @@ public class Player extends AbstractMovable {
 
     private final Sprite originalAppearance = spriteStore.getSprite("guy");
     private final Sprite hurtAppearance = spriteStore.getSprite("guy-hurt");
-    private final Sprite invulnerableAppearance = spriteStore.getSprite("punker");
+    private final Sprite invulnerableAppearance = spriteStore.getSprite("invincible-bonus");
 
     /**
      * Crée une nouvelle instance de {@link Player}.
