@@ -74,7 +74,7 @@ public class Enemy extends AbstractMovable implements IEnemy {
 
   /**
    * Déclenche une action lorsque cet ennemi est frappé par un autre objet.
-   * Cette méthode est actuellement vide car aucun comportement spécifique n'est défini.
+   * Cette méthode est actuellement vide, car aucun comportement spécifique n'est défini.
    */
   @Override
   public void hitEnemy() {

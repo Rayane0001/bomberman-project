@@ -11,10 +11,6 @@ public class EnemyHPDecorator extends AbstractEnemyHPDecorator {
     super(hp, game, enemy);
   }
 
-  public EnemyHPDecorator(BombermanGame game, Enemy enemy) {
-    super(game, enemy);
-  }
-
   @Override
   public void decreaseHp() {
     if (System.currentTimeMillis() - lastHitTime > COOLDOWN_TIME) {
