@@ -23,7 +23,7 @@ import static java.lang.System.currentTimeMillis;
 public class Bomb extends AbstractMovable implements IBomb{
 
     /**
-     * Durée de vie de la bombe en millisecondes (1.7 secondes).
+     * Durée de vie de la bombe en millisecondes (1.7 seconde).
      */
     public static final long BOMB_LIFESPAN = 1700;
 
