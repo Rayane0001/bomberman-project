@@ -22,6 +22,7 @@ import java.util.List;
  */
 public class Player extends AbstractMovable {
 
+    // Attributs
     private final ObservableList<IBomb> bombs = FXCollections.observableArrayList();
     private final IntegerProperty score;
     private final IntegerProperty lives;
@@ -48,56 +49,121 @@ public class Player extends AbstractMovable {
         this.lives = new SimpleIntegerProperty(lives);
     }
 
-    // Ajout d'une méthode publique pour récupérer la durée d'invulnérabilité
+    // Méthodes
+
+    /**
+     * Retourne la durée d'invulnérabilité.
+     *
+     * @return La durée du cooldown d'invulnérabilité en millisecondes.
+     */
     public static int getCooldownTime() {
         return COOLDOWN_TIME;
     }
 
+    /**
+     * Définit le dernier timestamp où le joueur a pris un coup.
+     *
+     * @param time Le timestamp du dernier coup.
+     */
     public void setLastHitTime(long time) {
         this.lastHitTime = time;
     }
 
+    /**
+     * Retourne la propriété des vies du joueur.
+     *
+     * @return La propriété des vies.
+     */
     public IntegerProperty getLivesProperty() {
         return lives;
     }
 
+    /**
+     * Retourne la propriété du score du joueur.
+     *
+     * @return La propriété du score.
+     */
     public IntegerProperty getScoreProperty() {
         return score;
     }
 
+    /**
+     * Ajoute des points au score du joueur.
+     *
+     * @param points Le nombre de points à ajouter.
+     */
     public void addScore(int points) {
         this.score.set(this.score.get() + points);
     }
 
+    /**
+     * Retourne la propriété des bombes du joueur.
+     *
+     * @return La propriété des bombes.
+     */
     public IntegerBinding getBombsProperty() {
         return Bindings.size(this.bombs);
     }
 
+    /**
+     * Ajoute une bombe à la liste des bombes du joueur.
+     *
+     * @param bomb La bombe à ajouter.
+     */
     public void addBomb(IBomb bomb) {
         bombs.add(bomb);
     }
 
+    /**
+     * Ajoute une liste de bombes à la liste des bombes du joueur.
+     *
+     * @param bomb La liste de bombes à ajouter.
+     */
     public void addBomb(List<IBomb> bomb) {
         bombs.addAll(bomb);
     }
 
-
+    /**
+     * Retourne la liste des bombes du joueur.
+     *
+     * @return La liste des bombes.
+     */
     public ObservableList<IBomb> getBombs() {
         return bombs;
     }
 
+    /**
+     * Retourne la position en x du joueur.
+     *
+     * @return La position en x du joueur.
+     */
     public double getXPosition() {
         return getX();
     }
 
+    /**
+     * Retourne la position en y du joueur.
+     *
+     * @return La position en y du joueur.
+     */
     public double getYPosition() {
         return getY();
     }
 
+    /**
+     * Retourne le score du joueur.
+     *
+     * @return Le score du joueur.
+     */
     public int getScore() {
         return score.get();
     }
 
+    /**
+     * Retourne les vies restantes du joueur.
+     *
+     * @return Les vies du joueur.
+     */
     public int getLives() {
         return lives.get();
     }
@@ -115,31 +181,52 @@ public class Player extends AbstractMovable {
         }
     }
 
+    /**
+     * L'explosion affecte le joueur en lui infligeant des dégâts.
+     */
     @Override
     public void explode() {
         takeDamage();
     }
 
+    /**
+     * Le joueur est frappé par un ennemi, ce qui lui inflige des dégâts.
+     */
     @Override
     public void hitEnemy() {
         takeDamage();
     }
 
+    /**
+     * Le joueur collecte un bonus.
+     *
+     * @param collectible Le bonus collecté.
+     */
     @Override
     public void hitBonus(ICollectible collectible) {
         collectible.applyEffect(this);
     }
 
+    /**
+     * Gère la collision avec un autre objet mobile.
+     *
+     * @param other L'autre objet mobile.
+     */
     @Override
     public void collidedWith(IMovable other) {
-        //
+        // Aucune action spécifique pour la collision.
     }
-    // Méthode pour changer temporairement l'apparence (invulnérable)
+
+    /**
+     * Change temporairement l'apparence du joueur en mode invulnérabilité.
+     */
     public void setTemporaryInvulnerableAppearance() {
         setSprite(invulnerableAppearance);
     }
 
-    // Méthode pour restaurer l'apparence originale
+    /**
+     * Restaure l'apparence originale du joueur.
+     */
     public void restoreOriginalAppearance() {
         setSprite(originalAppearance);
     }
@@ -165,7 +252,6 @@ public class Player extends AbstractMovable {
                     Thread.currentThread().interrupt();
                 }
             });
-
         }
     }
 
