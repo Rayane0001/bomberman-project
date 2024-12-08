@@ -24,7 +24,6 @@ public class BonusFactory {
 
     /**
      * Génère un bonus aléatoire avec une probabilité définie.
-     *
      * Les types de bonus sont générés selon ces probabilités :
      * <ul>
      *     <li>20% de chance pour un {@link BonusBomb}</li>
