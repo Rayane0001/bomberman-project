@@ -16,22 +16,40 @@ import static fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb.BOMB
 import static java.lang.System.currentTimeMillis;
 
 /**
- * Define methods of decorator for Bomb
- * It implement the interface IBomb that extends the interface IMovable
+ * Classe abstraite représentant un décorateur pour les bombes dans le jeu Bomberman.
+ * Implémente l'interface {@link IBomb}, qui hérite de {@link IMovable}.
+ * Permet de modifier ou d'étendre le comportement des bombes décorées.
  */
 public abstract class AbstractBombDecorator implements IBomb {
-    protected ISpriteStore spritestore = SpriteStore.getInstance();
-    protected Bomb bomb; // the decorated Bomb
-    private long timeWhenDropped; //We don't drop the decorated bomb, so we need it
 
+    /**
+     * Instance du gestionnaire de sprites.
+     */
+    protected ISpriteStore spritestore = SpriteStore.getInstance();
+
+    /**
+     * La bombe décorée.
+     */
+    protected Bomb bomb;
+
+    /**
+     * Le temps auquel la bombe a été déposée.
+     */
+    private long timeWhenDropped;
+
+    /**
+     * Constructeur permettant d'initialiser le décorateur avec une bombe spécifique.
+     *
+     * @param bomb La bombe à décorer.
+     */
     protected AbstractBombDecorator(Bomb bomb) {
         this.bomb = bomb;
     }
 
     /**
-     * We need to Override this method because we don't drop the decorated bomb.
-     * We need to set the timeWhenDropped
-     * @param cell the cell where the bomb is dropped
+     * Dépose la bombe sur une cellule spécifique et enregistre l'heure à laquelle elle est déposée.
+     *
+     * @param cell La cellule où la bombe est déposée.
      */
     @Override
     public void drop(Cell cell) {
@@ -47,47 +65,59 @@ public abstract class AbstractBombDecorator implements IBomb {
     }
 
     /**
-     * We need to Override this method because we don't drop the decorated bomb
-     * @param timeDelta Le temps écoulé depuis le dernier déplacement de cet objet (en
-     *        millisecondes).
+     * Gère les déplacements de la bombe et déclenche l'explosion si le temps est écoulé.
      *
-     * @return Always true, because the bomb doesn't move but can explode
+     * @param timeDelta Le temps écoulé depuis le dernier appel à cette méthode (en millisecondes).
+     * @return Toujours true, car la bombe ne se déplace pas mais peut exploser.
      */
     @Override
     public boolean move(long timeDelta) {
-        // Vérifie si le temps écoulé depuis le dépôt de la bombe dépasse BOMB_LIFESPAN
         long elapsedTime = currentTimeMillis() - timeWhenDropped;
         if (elapsedTime > BOMB_LIFESPAN) {
-            explode(); // Déclenche l'explosion si le temps est écoulé
+            explode();
         }
-        return true; // La bombe ne se déplace pas, donc toujours vrai
+        return true;
     }
 
     /**
-     * The default way to explode is to explose the decorated bomb and remove the decorator
+     * Explose la bombe décorée et supprime le décorateur.
      */
     public void explode() {
         bomb.explode();
         bomb.getGame().removeMovable(this);
     }
 
+    /**
+     * Définit le moment où la bombe a été déposée.
+     *
+     * @param time L'heure en millisecondes.
+     */
     @Override
     public void setTimeWhenDropped(long time) {
         this.timeWhenDropped = time;
     }
 
+    /**
+     * Définit le sprite de la bombe.
+     *
+     * @param sprite Le sprite à associer à la bombe.
+     */
     @Override
     public void setSprite(Sprite sprite) {
         bomb.setSprite(sprite);
     }
 
+    /**
+     * Retourne le sprite de la bombe.
+     *
+     * @return Le sprite actuel de la bombe.
+     */
     @Override
     public Sprite getSprite() {
         return bomb.getSprite();
     }
 
-    //the following methods are for the interface IBomb but from the interface IMovable
-    //Basically we call the methods of the decorated bomb
+    // Méthodes déléguées à la bombe décorée
 
     @Override
     public int getExplosionSize() {
@@ -211,6 +241,6 @@ public abstract class AbstractBombDecorator implements IBomb {
 
     @Override
     public void hitBonus(ICollectible collectible) {
-        //
+        bomb.hitBonus(collectible);
     }
 }
