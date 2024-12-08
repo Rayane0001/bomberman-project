@@ -1,19 +1,3 @@
-/**
- * Ce logiciel est distribué à des fins éducatives.
- * <br/>
- * Il est fourni "tel quel", sans garantie d’aucune sorte, explicite
- * ou implicite, notamment sans garantie de qualité marchande, d’adéquation
- * à un usage particulier et d’absence de contrefaçon.
- * En aucun cas, les auteurs ou titulaires du droit d’auteur ne seront
- * responsables de tout dommage, réclamation ou autre responsabilité, que ce
- * soit dans le cadre d’un contrat, d’un délit ou autre, en provenance de,
- * consécutif à ou en relation avec le logiciel ou son utilisation, ou avec
- * d’autres éléments du logiciel.
- * <br/>
- * (c) 2022-2024 Romain Wallon - Université d'Artois.
- * Tous droits réservés.
- */
-
 package fr.univartois.butinfo.r304.bomberman.model.map;
 
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
@@ -23,10 +7,6 @@ import javafx.beans.property.SimpleObjectProperty;
 
 /**
  * La classe {@link Cell} représente une cellule de la carte du jeu du Bomberman.
- *
- * @author Romain Wallon
- *
- * @version 0.1.0
  */
 public final class Cell {
 
@@ -41,8 +21,7 @@ public final class Cell {
     private int column;
 
     /**
-     * La propriété contenant le sprite représentant le contenu de cette cellule sur la
-     * carte.
+     * La propriété contenant le sprite représentant le contenu de cette cellule sur la carte.
      */
     private final ObjectProperty<Sprite> spriteProperty = new SimpleObjectProperty<>();
 
@@ -50,6 +29,7 @@ public final class Cell {
      * La propriété contenant le mur présent sur cette cellule sur la carte.
      */
     private final ObjectProperty<Wall> wallProperty = new SimpleObjectProperty<>();
+
     /**
      * Crée une nouvelle instance de Cell.
      * La cellule créée est initialement vide.
@@ -137,8 +117,7 @@ public final class Cell {
     }
 
     /**
-     * Donne la propriété contenant le sprite représentant le contenu de cette cellule sur
-     * la carte.
+     * Donne la propriété contenant le sprite représentant le contenu de cette cellule sur la carte.
      *
      * @return La propriété contenant le sprite.
      */
@@ -162,6 +141,6 @@ public final class Cell {
      */
     public void replaceBy(Cell cell) {
         spriteProperty.set(cell.getSprite());
-        wallProperty.set(cell.getWall());// Remplacer aussi le bonus.
+        wallProperty.set(cell.getWall());
     }
 }
