@@ -15,14 +15,32 @@ import java.util.Objects;
 
 import static java.lang.System.currentTimeMillis;
 
+/**
+ * Cette classe représente une bombe dans le jeu Bomberman.
+ * Une bombe peut être posée par un joueur et explose après un certain temps,
+ * créant une explosion qui se propage dans plusieurs directions.
+ */
 public class Bomb extends AbstractMovable implements IBomb{
 
-    public static final long BOMB_LIFESPAN = 1700; // Durée de vie de 1.7s
+    /**
+     * Durée de vie de la bombe en millisecondes (1.7 secondes).
+     */
+    public static final long BOMB_LIFESPAN = 1700;
+
+    /**
+     * Le gestionnaire de sprites utilisé pour les ressources graphiques.
+     */
     public static final ISpriteStore spriteStore = SpriteStore.getInstance();
+
+    /**
+     * La taille de l'explosion en nombre de cases.
+     */
     private int explosionSize;
+
+    /**
+     * Le moment où la bombe a été posée (en millisecondes).
+     */
     private long timeWhenDropped;
-
-
 
     /**
      * Crée une nouvelle bombe avec un sprite spécifique et une taille d'explosion définie.
