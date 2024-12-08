@@ -13,74 +13,109 @@ import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * La classe EasyLevelFactory représente une fabrique de niveaux faciles pour le jeu Bomberman.
+ */
 public class EasyLevelFactory implements ILevelFactory {
 
     private static final int BOMB_SIZE = 3;
+
     /**
      * Le nombre de bombes initialement disponibles pour le joueur.
      */
     public static final int DEFAULT_BOMBS = 300;
 
-    final int nbEnemies = 3;
+    /**
+     * Le nombre d'ennemis dans le niveau.
+     */
+    static final int NB_ENEMIES = 3;
+
+    /**
+     * Le jeu Bomberman associé à cette fabrique de niveaux.
+     */
     private final BombermanGame game;
+
+    /**
+     * Le générateur de carte utilisé pour créer les niveaux.
+     */
     private final IMapGenerator mapGenerator = new SecretMapGenerator();
 
+    /**
+     * Constructeur de la classe EasyLevelFactory.
+     *
+     * @param game Le jeu Bomberman associé à cette fabrique de niveaux.
+     */
     public EasyLevelFactory(BombermanGame game) {
         this.game = game;
     }
 
+    /**
+     * Crée les ennemis pour le niveau.
+     *
+     * @param player Le joueur du jeu.
+     * @return Une liste d'ennemis.
+     */
     @Override
     public List<IEnemy> createEnemy(Player player) {
         List<IEnemy> enemies = new ArrayList<>();
 
-        for (int i = 0; i < nbEnemies; i++) {
+        for (int i = 0; i < NB_ENEMIES; i++) {
             Enemy enemy = new Enemy(game, 0, 0, SpriteStore.getInstance().getSprite("goblin"));
-            enemy.setMovementStrategy(new RandomMovementStrategy(2, game)); // Ajuste le 5 selon le pourcentage souhaité de changement de direction
-
-            // Décorateur pour ajouter des points de vie à l'ennemi
-            //EnemyHPDecorator decoratedEnemy = new EnemyHPDecorator(3, game, enemy);
-
+            enemy.setMovementStrategy(new RandomMovementStrategy(2, game));
             enemies.add(enemy);
         }
         return enemies;
     }
 
-
-
+    /**
+     * Retourne la fabrique de niveaux suivante pour le jeu Bomberman.
+     *
+     * @return La fabrique de niveaux suivante.
+     */
     @Override
     public ILevelFactory nextBombermanGameFactory() {
         return new NormalLevelFactory(game);
     }
 
+    /**
+     * Retourne le générateur de carte utilisé pour créer les niveaux.
+     *
+     * @return Le générateur de carte.
+     */
     @Override
     public IMapGenerator getMapGenerator() {
         return mapGenerator;
     }
 
+    /**
+     * Donne des bombes au joueur.
+     *
+     * @param player Le joueur du jeu.
+     */
     @Override
     public void giveBombs(Player player) {
         for (int i = 0; i < DEFAULT_BOMBS; i++) {
             player.addBomb(new Bomb(game, player.getXPosition(), player.getYPosition(), BOMB_SIZE));
         }
-        /*
-        player.addBomb(new HorizontalBomb(new Bomb(game, player.getXPosition(), player.getYPosition())));
-        // ajoute une bombe verticale
-        player.addBomb(new VerticalBomb(new Bomb(game, player.getXPosition(), player.getYPosition())));
-        // ajoute une bombe normale avec pour taille par défaut 3
-
-
-        // ajoute une grosse bombe (taille par défaut 8)
-        player.addBomb(new LargeBomb(new Bomb(game, player.getXPosition(), player.getYPosition(), 0)));
-        */
     }
 
+    /**
+     * Retourne le nombre de vies initiales du joueur.
+     *
+     * @return Le nombre de vies.
+     */
     @Override
     public int getLife() {
         return 5;
     }
 
+    /**
+     * Retourne le nombre d'ennemis dans le niveau.
+     *
+     * @return Le nombre d'ennemis.
+     */
     @Override
     public int getNbEnemies() {
-        return nbEnemies;
+        return NB_ENEMIES;
     }
 }

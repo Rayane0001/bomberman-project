@@ -6,6 +6,7 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollect
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -14,15 +15,32 @@ import java.util.Objects;
 
 import static java.lang.System.currentTimeMillis;
 
+/**
+ * Cette classe représente une bombe dans le jeu Bomberman.
+ * Une bombe peut être posée par un joueur et explose après un certain temps,
+ * créant une explosion qui se propage dans plusieurs directions.
+ */
 public class Bomb extends AbstractMovable implements IBomb{
 
-    public static final long BOMB_LIFESPAN = 1700; // Durée de vie de 1.7 secondes
-    public static int DEFAULT_EXPLOSION_SIZE = 3;
-    public static final SpriteStore spriteStore = SpriteStore.getInstance();
+    /**
+     * Durée de vie de la bombe en millisecondes (1.7 seconde).
+     */
+    public static final long BOMB_LIFESPAN = 1700;
+
+    /**
+     * Le gestionnaire de sprites utilisé pour les ressources graphiques.
+     */
+    public static final ISpriteStore spriteStore = SpriteStore.getInstance();
+
+    /**
+     * La taille de l'explosion en nombre de cases.
+     */
     private int explosionSize;
+
+    /**
+     * Le moment où la bombe a été posée (en millisecondes).
+     */
     private long timeWhenDropped;
-
-
 
     /**
      * Crée une nouvelle bombe avec un sprite spécifique et une taille d'explosion définie.
@@ -30,7 +48,7 @@ public class Bomb extends AbstractMovable implements IBomb{
      * @param game Le jeu Bomberman auquel cette bombe est liée.
      * @param xPosition La position en X où la bombe est placée.
      * @param yPosition La position en Y où la bombe est placée.
-     * @param bombSprite Le sprite de l'explosion qui sera affiché après l'explosion.
+     * @param bombSprite La sprite de l'explosion qui sera affichée après l'explosion.
      * @param explosionSize La taille de l'explosion (en nombre de cases).
      * <p>
      * L'attribut sprite est par défaut initialisé par {@link SpriteStore}
@@ -40,18 +58,6 @@ public class Bomb extends AbstractMovable implements IBomb{
     public Bomb(BombermanGame game, double xPosition, double yPosition, Sprite bombSprite, int explosionSize) {
         super(game, xPosition, yPosition, bombSprite);
         this.explosionSize = explosionSize;
-    }
-
-    /**
-     * Create a new instance of Bomb without explosionSize given using the DEFAULT_EXPLOSION_SIZE
-     * @param game the game
-     * @param xPosition the x position
-     * @param yPosition the y position
-     * @param bombSprite the bomb sprite
-     */
-    public Bomb(BombermanGame game, double xPosition, double yPosition,
-            Sprite bombSprite) {
-        this(game, xPosition, yPosition, bombSprite, DEFAULT_EXPLOSION_SIZE);
     }
 
     /**
@@ -65,23 +71,13 @@ public class Bomb extends AbstractMovable implements IBomb{
         this(game, xPosition, yPosition, spriteStore.getSprite("bomb"), explosionSize);
     }
 
-    /**
-     * Create a new instance of Bomb without explosionSize and bombSprite given using
-     * the DEFAULT_EXPLOSION_SIZE and the default bomb.png
-     * @param game the game
-     * @param xPosition the x position
-     * @param yPosition the y position
-     */
-    public Bomb(BombermanGame game, double xPosition, double yPosition) {
-        this(game, xPosition, yPosition, spriteStore.getSprite("bomb"), DEFAULT_EXPLOSION_SIZE);
-    }
 
     /**
      * Gère le déplacement de la bombe. Si le temps écoulé depuis le dépôt de la bombe dépasse
      * BOMB_LIFESPAN, la bombe explose.
      *
      * @param delta Le temps écoulé depuis la dernière mise à jour.
-     * @return Toujours true, car la bombe ne bouge pas mais peut exploser.
+     * @return Toujours true, car la bombe ne bouge pas, mais peut exploser.
      */
     @Override
     public boolean move(long delta) {
@@ -102,7 +98,7 @@ public class Bomb extends AbstractMovable implements IBomb{
      */
     @Override
     public void collidedWith(IMovable other) {
-
+        //
     }
 
     /**
@@ -123,7 +119,7 @@ public class Bomb extends AbstractMovable implements IBomb{
      * Répand l'explosion dans une direction donnée jusqu'à atteindre la taille définie
      * de l'explosion ou un obstacle (comme un mur).
      *
-     * @param direction La direction dans laquelle l'explosion se propage (0: droite, 1: gauche, 2: bas, 3: haut).
+     * @param direction La direction dans laquelle l'explosion se propage (0 : droite, 1 : gauche, 2 : bas, 3 : haut).
      * @param x La position X actuelle de l'explosion.
      * @param y La position Y actuelle de l'explosion.
      * @param iteration Le nombre d'itérations d'explosion (taille de l'explosion).
@@ -132,7 +128,7 @@ public class Bomb extends AbstractMovable implements IBomb{
      * l'implémentation des different types d'explosion.
      * </p>
      */
-    public void spreadExplosion(int direction, int x, int y, int iteration, int cellHeight) {
+    public void spreadExplosion(int direction, int x, int y, int iteration, int cellSize) {
         int limitMaxX = game.getWidth() - getWidth();
         int limitMaxY = game.getHeight() - getHeight();
 
@@ -143,10 +139,10 @@ public class Bomb extends AbstractMovable implements IBomb{
 
         // Mise à jour des coordonnées selon la direction
         switch (direction) {
-            case 0: x += cellHeight; break; // droite
-            case 1: x -= cellHeight; break; // gauche
-            case 2: y += cellHeight; break; // bas
-            case 3: y -= cellHeight; break; // haut
+            case 0: x += cellSize; break; // droite
+            case 1: x -= cellSize; break; // gauche
+            case 2: y += cellSize; break; // bas
+            case 3: y -= cellSize; break; // haut
             default: break;
         }
 
@@ -180,11 +176,11 @@ public class Bomb extends AbstractMovable implements IBomb{
                 currentCell.replaceBy(new Cell(replace));
             }
 
-            return; // On arrête la propagation de l'explosion car un mur a été détruit.
+            return; // On arrête la propagation de l'explosion, car un mur a été détruit.
         }
 
         // Si aucun mur n'est rencontré, continue à propager l'explosion dans la même direction.
-        spreadExplosion(direction, x, y, iteration, cellHeight);
+        spreadExplosion(direction, x, y, iteration, cellSize);
     }
 
     /**
@@ -193,12 +189,12 @@ public class Bomb extends AbstractMovable implements IBomb{
      */
     @Override
     public void hitEnemy() {
-
+        //
     }
 
     @Override
     public void hitBonus(ICollectible collectible) {
-        //collectible.onCollected(); // en vrai on à pas décidé de ce qu'on faisait si on pose une bombe sur un bonus mais normalement ça n'arrive pas
+        //collectible.onCollected(); // en vrai on à pas décidé de ce qu'on faisait si on pose une bombe sur un bonus, mais normalement ça n'arrive pas
     }
 
     public void drop(Cell cell) {
@@ -236,11 +232,6 @@ public class Bomb extends AbstractMovable implements IBomb{
     @Override
     public void setTimeWhenDropped(long time) {
         this.timeWhenDropped = time;
-    }
-
-    @Override
-    public long getTimeWhenDropped() {
-        return this.timeWhenDropped;
     }
 
     @Override
