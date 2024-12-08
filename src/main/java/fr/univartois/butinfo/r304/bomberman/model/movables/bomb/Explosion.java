@@ -5,6 +5,7 @@ import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
+import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
@@ -12,9 +13,9 @@ import java.util.Objects;
 
 public class Explosion extends AbstractMovable {
 
-    public static final long EXPLOSION_DURATION = 200; // 0,2 secondes
+    public static final long EXPLOSION_DURATION = 200; // 0,2 seconde
     private final long explosionBegin;
-    public static final SpriteStore spriteStore = SpriteStore.getInstance();
+    public static final ISpriteStore spriteStore = SpriteStore.getInstance();
 
     /**
      * Crée une nouvelle instance de l'objet Explosion.
@@ -51,7 +52,7 @@ public class Explosion extends AbstractMovable {
      * EXPLOSION_DURATION, elle est consommée (retirée du jeu).
      *
      * @param delta Le temps écoulé depuis la dernière mise à jour.
-     * @return Toujours true car l'explosion ne change pas de position mais peut être consommée.
+     * @return Toujours true car l'explosion ne change pas de position, mais peut être consommée.
      */
     @Override
     public boolean move(long delta) {
@@ -75,10 +76,11 @@ public class Explosion extends AbstractMovable {
 
     /**
      * Méthode appelée lorsque cette explosion est elle-même censée exploser.
-     * Ne fait rien dans ce cas, car l'explosion a déjà lieu.
+     * Fait rien dans ce cas, car l'explosion a déjà lieu.
      */
     @Override
     public void explode() {
+        //
     }
 
     /**
@@ -87,17 +89,18 @@ public class Explosion extends AbstractMovable {
      */
     @Override
     public void hitEnemy() {
+        //
     }
 
     @Override
     public void hitBonus(ICollectible collectible) {
-        // TODO faire exploser le bonus mais pas la première fois
+        // Faire exploser le bonus, mais pas la première fois (problème pour plus tard)
     }
 
     /**
      * Vérifie si cet objet Explosion est égal à un autre objet.
      *
-     * @param o L'objet à comparer avec cette explosion.
+     * @param o Est l'objet à comparer avec cette explosion.
      * @return true si l'objet est égal, false sinon.
      */
     @Override

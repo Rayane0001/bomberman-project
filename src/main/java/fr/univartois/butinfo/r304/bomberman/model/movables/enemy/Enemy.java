@@ -7,8 +7,10 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollect
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.MovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
+import java.util.Objects;
+
 /**
- * La classe {@link Enemy} représente un ennemi dans le jeu Bomberman.
+ * La classe {@code Enemy} représente un ennemi dans le jeu Bomberman.
  * Cet ennemi se déplace en fonction d'une stratégie de mouvement spécifique
  * implémentée via l'interface {@link MovementStrategy}.
  * <p>
@@ -74,13 +76,18 @@ public class Enemy extends AbstractMovable implements IEnemy {
 
   /**
    * Déclenche une action lorsque cet ennemi est frappé par un autre objet.
-   * Cette méthode est actuellement vide car aucun comportement spécifique n'est défini.
+   * Cette méthode est actuellement vide, car aucun comportement spécifique n'est défini.
    */
   @Override
   public void hitEnemy() {
     // Comportement défini si nécessaire
   }
 
+  /**
+   * Permet à l'ennemi de prendre un bonus. Cette méthode est déléguée à la classe du bonus.
+   *
+   * @param collectible Le bonus que l'ennemi a collecté.
+   */
   @Override
   public void hitBonus(ICollectible collectible) {
     // c'est géré dans la classe du bonus
@@ -100,5 +107,46 @@ public class Enemy extends AbstractMovable implements IEnemy {
       movementStrategy.calculateMovement(this);
     }
     return super.move(delta);
+  }
+
+  public double getXPosition() {
+    return getX();
+  }
+
+  public double getYPosition() {
+    return getY();
+  }
+
+  /**
+   * La méthode {@code hashCode} génère un code de hachage unique pour cet ennemi
+   * basé sur sa position, sa stratégie de mouvement et son sprite.
+   *
+   * @return Le code de hachage de l'ennemi.
+   */
+  @Override
+  public int hashCode() {
+    return Objects.hash(getXPosition(), getYPosition(), movementStrategy, getSprite());
+  }
+
+  /**
+   * La méthode {@code equals} permet de comparer deux objets {@code Enemy}
+   * et détermine si leurs positions, stratégies de mouvement et sprites sont identiques.
+   *
+   * @param obj L'objet à comparer avec cet ennemi.
+   * @return {@code true} si les ennemis sont considérés égaux.
+   */
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) {
+      return true;
+    }
+    if (obj == null || getClass() != obj.getClass()) {
+      return false;
+    }
+    Enemy enemy = (Enemy) obj;
+    return Double.compare(enemy.getXPosition(), getXPosition()) == 0 &&
+            Double.compare(enemy.getYPosition(), getYPosition()) == 0 &&
+            Objects.equals(movementStrategy, enemy.movementStrategy) &&
+            Objects.equals(getSprite(), enemy.getSprite());
   }
 }

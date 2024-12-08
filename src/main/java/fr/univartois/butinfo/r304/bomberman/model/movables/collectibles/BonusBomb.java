@@ -17,7 +17,7 @@ import java.util.Random;
  */
 public class BonusBomb extends AbstractMovable implements ICollectible {
 
-    public Random random = new Random();
+    static final Random random = new Random();
 
     /**
      * Crée une nouvelle instance de BonusBomb.
@@ -72,6 +72,7 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
      */
     @Override
     public void explode() {
+        //
     }
 
     /**
@@ -96,7 +97,7 @@ public class BonusBomb extends AbstractMovable implements ICollectible {
     public List<IBomb> getBomb(Player player) {
         LinkedList<IBomb> bombs = new LinkedList<>();// Liste des bombes qui devront être ajoutées à la carte.>
         int nbBombs = random.nextInt(12) + 3;
-        for (int i = 0; i <  + nbBombs ; i++) {
+        for (int i = 0; i < nbBombs ; i++) {
             bombs.add(new Bomb(game, player.getX(), player.getY(), 3));
         }
         return bombs;

@@ -58,6 +58,7 @@ public class BonusHealth extends AbstractMovable implements ICollectible {
      */
     @Override
     public void explode() {
+        //
     }
 
     /**

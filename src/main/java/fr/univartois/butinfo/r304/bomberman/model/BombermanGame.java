@@ -54,7 +54,7 @@ public final class BombermanGame {
     }
 
     /**
-     * Le génarateur de nombres aléatoires utilisé dans le jeu.
+     * Le générateur de nombres aléatoires utilisé dans le jeu.
      */
     public static final Random RANDOM = new Random();
 
@@ -220,7 +220,7 @@ public final class BombermanGame {
     }
 
     /**
-     * Initialie les statistiques de cette partie.
+     * Initialise les statistiques de cette partie.
      */
     private void initStatistics() {
         // Lier les propriétés du joueur avec celles du contrôleur.
@@ -302,7 +302,7 @@ public final class BombermanGame {
      * Dépose une bombe sur la tuile où se trouve le joueur, et programme l'explosion de
      * cette bombe.
      *
-     * @param bomb La bombe à déposer.
+     * @param bomb Est la bombe à déposer.
      */
     public void dropBomb(IBomb bomb) {
         bomb.drop(getCellOf(player));
@@ -310,7 +310,7 @@ public final class BombermanGame {
 
 
     /**
-     * Récupére la cellule correspondant à la position d'un objet mobile.
+     * Récupère la cellule correspondant à la position d'un objet mobile.
      * Il s'agit de la cellule sur laquelle l'objet en question occupe le plus de place.
      *
      * @param movable L'objet mobile dont la cellule doit être récupérée.
