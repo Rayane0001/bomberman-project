@@ -7,6 +7,8 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollect
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.MovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
+import java.util.Objects;
+
 /**
  * La classe {@link Enemy} représente un ennemi dans le jeu Bomberman.
  * Cet ennemi se déplace en fonction d'une stratégie de mouvement spécifique
@@ -100,5 +102,33 @@ public class Enemy extends AbstractMovable implements IEnemy {
       movementStrategy.calculateMovement(this);
     }
     return super.move(delta);
+  }
+
+  public double getXPosition() {
+    return getX();
+  }
+
+  public double getYPosition() {
+    return getY();
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(getXPosition(), getYPosition(), movementStrategy, getSprite());
+  }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (this == obj) {
+      return true;
+    }
+    if (obj == null || getClass() != obj.getClass()) {
+      return false;
+    }
+    Enemy enemy = (Enemy) obj;
+    return Double.compare(enemy.getXPosition(), getXPosition()) == 0 &&
+            Double.compare(enemy.getYPosition(), getYPosition()) == 0 &&
+            Objects.equals(movementStrategy, enemy.movementStrategy) &&
+            Objects.equals(getSprite(), enemy.getSprite());
   }
 }
