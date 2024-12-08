@@ -19,12 +19,6 @@ public abstract class AbstractEnemyHPDecorator implements IEnemy {
     this.game = game;
   }
 
-  protected AbstractEnemyHPDecorator( BombermanGame game, Enemy enemy) {
-    this.hp = new SimpleIntegerProperty(1);
-    this.enemy = enemy;
-    this.game = game;
-  }
-
   public BombermanGame getGame() {
     return game;
   }
