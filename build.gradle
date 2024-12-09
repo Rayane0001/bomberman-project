@@ -12,7 +12,7 @@ plugins {
 
 sonar {
     properties {
-        property 'sonar.projectKet', 'projet-2024-2025'
+        property 'sonar.projectKey', 'projet-2024-2025'
         property 'sonar.host.url', 'https://sonarqube.univ-artois.fr'
     }
 }
