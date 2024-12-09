@@ -17,9 +17,8 @@
 package fr.univartois.butinfo.r304.bomberman.model.map.walls;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.BonusFactory;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
-import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.*;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
 
@@ -49,10 +48,6 @@ public final class Wall {
     public Wall(IWallState state) {
         this.state = state;
         this.sprite = this.state.getSprite();
-    }
-
-    public Wall() {
-        this(new IntactWallState());
     }
 
     /**

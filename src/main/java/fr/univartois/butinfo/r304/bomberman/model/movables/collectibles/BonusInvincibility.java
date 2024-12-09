@@ -3,16 +3,19 @@ package fr.univartois.butinfo.r304.bomberman.model.movables.collectibles;
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
-import java.util.concurrent.Executors;
+
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 /**
  * La classe {@link BonusInvincibility} représente un bonus qui rend le joueur invincible temporairement.
  */
-public class BonusInvincibility extends AbstractMovable implements ICollectible {
+public class BonusInvincibility extends AbstractMovable implements
+        ICollectible {
 
     /**
      * Crée une nouvelle instance de BonusInvincibility.

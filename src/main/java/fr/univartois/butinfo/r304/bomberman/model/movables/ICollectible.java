@@ -1,7 +1,6 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables.collectibles;
+package fr.univartois.butinfo.r304.bomberman.model.movables;
 
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 
 /**
  * Interface représentant un objet collectable dans le jeu

@@ -18,8 +18,8 @@ sonar {
 }
 
 // La version du langage Java. utilisée dans le projet.
-sourceCompatibility = '21'
-targetCompatibility = '21'
+// sourceCompatibility = '21'
+// targetCompatibility = '21'
 
 // Les dépôts d'où les dépendances doivent être téléchargées.
 repositories {
@@ -28,6 +28,7 @@ repositories {
 
 // Le nom de la classe contenant la méthode "main".
 application {
+    mainModule = 'fr.univartois.butinfo.r304.bomberman'
     mainClass = 'fr.univartois.butinfo.r304.bomberman.Bomberman'
 }
 

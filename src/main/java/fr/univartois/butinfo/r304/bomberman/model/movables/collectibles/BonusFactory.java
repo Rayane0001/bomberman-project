@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.collectibles;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 import java.util.Random;

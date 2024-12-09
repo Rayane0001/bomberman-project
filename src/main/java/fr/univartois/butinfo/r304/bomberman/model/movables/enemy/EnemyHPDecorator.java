@@ -1,7 +1,7 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.enemy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 
 public class EnemyHPDecorator extends AbstractEnemyHPDecorator {
 

@@ -16,9 +16,9 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
-import java.util.List;
-
 import javafx.animation.AnimationTimer;
+
+import java.util.List;
 
 /**
  * La classe {@link BombermanAnimation} implante l'animation permettant de déplacer

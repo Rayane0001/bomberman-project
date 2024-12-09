@@ -1,17 +1,17 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.bomb;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
 import java.util.Objects;
-
 
 import static java.lang.System.currentTimeMillis;
 
@@ -20,7 +20,7 @@ import static java.lang.System.currentTimeMillis;
  * Une bombe peut être posée par un joueur et explose après un certain temps,
  * créant une explosion qui se propage dans plusieurs directions.
  */
-public class Bomb extends AbstractMovable implements IBomb{
+public class Bomb extends AbstractMovable implements IBomb {
 
     /**
      * Durée de vie de la bombe en millisecondes (1.7 seconde).

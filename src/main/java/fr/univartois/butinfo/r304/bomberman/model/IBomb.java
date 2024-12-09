@@ -1,6 +1,5 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables.bomb;
+package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 

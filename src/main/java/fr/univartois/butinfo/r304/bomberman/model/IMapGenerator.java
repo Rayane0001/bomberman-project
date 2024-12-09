@@ -1,4 +1,6 @@
-package fr.univartois.butinfo.r304.bomberman.model.map;
+package fr.univartois.butinfo.r304.bomberman.model;
+
+import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
 
 /**
  * Interface représentant un générateur de carte pour le jeu Bomberman.

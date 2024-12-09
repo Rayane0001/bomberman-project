@@ -1,7 +1,6 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy;
+package fr.univartois.butinfo.r304.bomberman.model.movables.enemy;
 
-
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
+import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 
 public interface MovementStrategy {
 
