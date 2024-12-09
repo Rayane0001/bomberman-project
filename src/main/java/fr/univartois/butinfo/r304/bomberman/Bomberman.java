@@ -14,9 +14,6 @@
 
 package fr.univartois.butinfo.r304.bomberman;
 
-import java.io.IOException;
-import java.util.Objects;
-
 import fr.univartois.butinfo.r304.bomberman.controller.BombermanController;
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
@@ -27,6 +24,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Objects;
 
 /**
  * La classe Bomberman permet de lancer l'implantation en JavaFX du jeu Bomberman.

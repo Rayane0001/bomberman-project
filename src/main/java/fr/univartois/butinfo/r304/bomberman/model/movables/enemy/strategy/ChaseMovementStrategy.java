@@ -1,9 +1,9 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
-import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.MovementStrategy;
 
 import java.util.Random;
