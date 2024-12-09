@@ -1,4 +1,4 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs;
+package fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;

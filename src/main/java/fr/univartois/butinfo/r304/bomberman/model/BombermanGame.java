@@ -20,12 +20,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
-import fr.univartois.butinfo.r304.bomberman.model.level.ILevelFactory;
-import fr.univartois.butinfo.r304.bomberman.model.map.*;
-import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.IEnemy;
+import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
+import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
+import fr.univartois.butinfo.r304.bomberman.model.movables.Player; //
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.animation.AnimationTimer;
@@ -127,8 +124,6 @@ public final class BombermanGame {
         this.width = gameWidth;
         this.height = gameHeight;
         this.spriteStore = spriteStore;
-        this.levelFactory = new EasyLevelFactory(this);
-        this.nbEnemies = levelFactory.getNbEnemies();
     }
 
     /**
@@ -138,6 +133,10 @@ public final class BombermanGame {
      */
     public void setController(IBombermanController controller) {
         this.controller = controller;
+    }
+
+    public void setFactory(ILevelFactory levelFactory) {
+        this.levelFactory = levelFactory;
     }
 
         /**
@@ -413,5 +412,4 @@ public final class BombermanGame {
         animation.stop();
         controller.gameOver(message);
     }
-
 }
