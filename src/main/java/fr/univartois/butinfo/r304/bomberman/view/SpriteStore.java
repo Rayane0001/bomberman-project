@@ -16,12 +16,12 @@
 
 package fr.univartois.butinfo.r304.bomberman.view;
 
+import javafx.scene.image.Image;
+
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
-
-import javafx.scene.image.Image;
 
 /**
  * La classe {@link SpriteStore} permet de charger les différentes images utilisées dans

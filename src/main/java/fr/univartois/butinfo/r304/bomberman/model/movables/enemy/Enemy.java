@@ -1,10 +1,10 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables.enemy;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
-import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
 import java.util.Objects;

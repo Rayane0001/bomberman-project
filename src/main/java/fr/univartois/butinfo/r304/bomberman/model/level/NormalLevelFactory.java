@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.bomberman.model.level;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.model.ILevelFactory;
 import fr.univartois.butinfo.r304.bomberman.model.IMapGenerator;
 import fr.univartois.butinfo.r304.bomberman.model.map.generator.RandomMapGenerator;
@@ -9,7 +10,6 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special.LargeBomb;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.Enemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.EnemyHPDecorator;
-import fr.univartois.butinfo.r304.bomberman.model.IEnemy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.ChaseMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.RandomMovementStrategy;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;

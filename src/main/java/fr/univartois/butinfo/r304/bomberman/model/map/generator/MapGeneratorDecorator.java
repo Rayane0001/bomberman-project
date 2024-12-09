@@ -1,7 +1,7 @@
 package fr.univartois.butinfo.r304.bomberman.model.map.generator;
 
-import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
 import fr.univartois.butinfo.r304.bomberman.model.IMapGenerator;
+import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
 
 /**
  * Classe décoratrice pour les générateurs de carte dans le jeu Bomberman.

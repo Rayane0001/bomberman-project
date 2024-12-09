@@ -6,8 +6,9 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.AbstractMovable;
 import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
-import java.util.concurrent.Executors;
+
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 /**
