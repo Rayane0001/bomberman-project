@@ -7,9 +7,7 @@ import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.Player;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
+import static fr.univartois.butinfo.r304.bomberman.model.movables.Player.COOLDOWN_TIME;
 
 /**
  * La classe {@link BonusInvincibility} représente un bonus qui rend le joueur invincible temporairement.
@@ -94,15 +92,14 @@ public class BonusInvincibility extends AbstractMovable implements
         player.setTemporaryInvulnerableAppearance();
 
         // Restore original appearance after the invulnerability period
-        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            executor.execute(() -> {
-                try {
-                    Thread.sleep(Player.getCooldownTime() * 2L);
-                    player.restoreOriginalAppearance();
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            });
-        }
+        Thread.ofVirtual().start(() -> {
+            try {
+                Thread.sleep(COOLDOWN_TIME);
+                player.restoreOriginalAppearance();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+
     }
 }

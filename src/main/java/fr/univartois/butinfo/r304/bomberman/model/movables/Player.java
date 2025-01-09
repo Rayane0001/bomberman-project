@@ -27,7 +27,7 @@ public class Player extends AbstractMovable {
     private final IntegerProperty lives;
 
     private long lastHitTime = 0; // Timestamp pour le dernier coup pris
-    private static final int COOLDOWN_TIME = 3000; // Durée d'invulnérabilité en ms
+    public static final int COOLDOWN_TIME = 3000; // Durée d'invulnérabilité en ms
 
     static final ISpriteStore spriteStore = SpriteStore.getInstance();
 
@@ -49,15 +49,6 @@ public class Player extends AbstractMovable {
     }
 
     // Méthodes
-
-    /**
-     * Retourne la durée d'invulnérabilité.
-     *
-     * @return La durée du cooldown d'invulnérabilité en millisecondes.
-     */
-    public static int getCooldownTime() {
-        return COOLDOWN_TIME;
-    }
 
     /**
      * Définit le dernier timestamp où le joueur a pris un coup.
