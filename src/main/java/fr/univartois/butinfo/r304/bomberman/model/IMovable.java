@@ -16,7 +16,7 @@
 
 package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;

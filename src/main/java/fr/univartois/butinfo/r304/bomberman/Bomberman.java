@@ -14,10 +14,9 @@
 
 package fr.univartois.butinfo.r304.bomberman;
 
-import java.io.IOException;
-
 import fr.univartois.butinfo.r304.bomberman.controller.BombermanController;
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.level.EasyLevelFactory;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -25,6 +24,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.util.Objects;
 
 /**
  * La classe Bomberman permet de lancer l'implantation en JavaFX du jeu Bomberman.
@@ -61,6 +63,7 @@ public final class Bomberman extends Application {
         // On crée ensuite le jeu, que l'on lie au contrôleur.
         BombermanGame game = new BombermanGame(
                 GAME_WIDTH, GAME_HEIGHT, SpriteStore.getInstance());
+        game.setFactory(new EasyLevelFactory(game));
         controller.setGame(game);
         game.setController(controller);
         game.prepare();
@@ -69,7 +72,8 @@ public final class Bomberman extends Application {
         Scene scene = new Scene(viewContent, GAME_WIDTH, GAME_HEIGHT);
         stage.setScene(scene);
         stage.setTitle("BombermanFX");
-        stage.getIcons().add(new Image(getClass().getResourceAsStream("/icon.png")));
+        stage.getIcons().add(new Image(Objects.requireNonNull(
+                getClass().getResourceAsStream("/icon.png"))));
         stage.setResizable(false);
         stage.show();
     }

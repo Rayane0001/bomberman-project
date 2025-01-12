@@ -1,10 +1,10 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special_bombs;
+package fr.univartois.butinfo.r304.bomberman.model.movables.bomb.special;
 
+import fr.univartois.butinfo.r304.bomberman.model.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
+import fr.univartois.butinfo.r304.bomberman.model.movables.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.Bomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.Sprite;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;

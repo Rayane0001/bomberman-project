@@ -1,11 +1,9 @@
 package fr.univartois.butinfo.r304.bomberman.model.movables;
 
 import fr.univartois.butinfo.r304.bomberman.model.BombermanGame;
+import fr.univartois.butinfo.r304.bomberman.model.IBomb;
 import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.movables.bomb.IBomb;
-import fr.univartois.butinfo.r304.bomberman.model.movables.collectibles.ICollectible;
-import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
-import fr.univartois.butinfo.r304.bomberman.view.Sprite;
+import fr.univartois.butinfo.r304.bomberman.model.movables.playerstate.NormalPlayerState;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.IntegerBinding;
@@ -27,15 +25,10 @@ public class Player extends AbstractMovable {
     private final IntegerProperty score;
     private final IntegerProperty lives;
 
-    private long lastHitTime = 0; // Timestamp pour le dernier coup pris
-    private static final int COOLDOWN_TIME = 3000; // Durée d'invulnérabilité en ms
+    public static final int COOLDOWN_TIME = 3000; // 3 secondes où le joueur ne peut pas être blessé après s'être fait toucher
+    public static final int INVULNERABILITY_TIME = 3 * COOLDOWN_TIME; // 9 secondes pour un bonus d'invincibilité
 
-    static final ISpriteStore spriteStore = SpriteStore.getInstance();
-
-    private final Sprite originalAppearance = spriteStore.getSprite("guy");
-    private final Sprite hurtAppearance = spriteStore.getSprite("guy-hurt");
-    private final Sprite invulnerableAppearance = spriteStore.getSprite("invincible-bonus");
-
+    private IPlayerState state;
     /**
      * Crée une nouvelle instance de {@link Player}.
      *
@@ -47,27 +40,10 @@ public class Player extends AbstractMovable {
         super(game, xPosition, yPosition, SpriteStore.getInstance().getSprite("guy"));
         this.score = new SimpleIntegerProperty(0);
         this.lives = new SimpleIntegerProperty(lives);
+        this.state = new NormalPlayerState(this);
     }
 
     // Méthodes
-
-    /**
-     * Retourne la durée d'invulnérabilité.
-     *
-     * @return La durée du cooldown d'invulnérabilité en millisecondes.
-     */
-    public static int getCooldownTime() {
-        return COOLDOWN_TIME;
-    }
-
-    /**
-     * Définit le dernier timestamp où le joueur a pris un coup.
-     *
-     * @param time Le timestamp du dernier coup.
-     */
-    public void setLastHitTime(long time) {
-        this.lastHitTime = time;
-    }
 
     /**
      * Retourne la propriété des vies du joueur.
@@ -169,6 +145,25 @@ public class Player extends AbstractMovable {
     }
 
     /**
+     * Retourne l'état actuel du joueur.
+     * @return L'état du joueur.
+     */
+    public IPlayerState getState() {
+        return state;
+    }
+
+    /**
+     * Change l'état du joueur.
+     * J'en profite pour mettre à jour le sprite du joueur.
+     *
+     * @param next L'état du joueur à changer à l'étape suivante.
+     */
+    public void setState(IPlayerState next) {
+        this.state = next;
+        setSprite(this.state.getSprite());
+    }
+
+    /**
      * Réduit les points de vie du joueur.
      * Si les points de vie tombent à zéro ou en dessous, la partie se termine.
      *
@@ -218,41 +213,17 @@ public class Player extends AbstractMovable {
     }
 
     /**
-     * Change temporairement l'apparence du joueur en mode invulnérabilité.
-     */
-    public void setTemporaryInvulnerableAppearance() {
-        setSprite(invulnerableAppearance);
-    }
-
-    /**
-     * Restaure l'apparence originale du joueur.
-     */
-    public void restoreOriginalAppearance() {
-        setSprite(originalAppearance);
-    }
-
-    /**
      * Applique des dommages au joueur en fonction de son invulnérabilité temporaire.
      */
     public void takeDamage() {
-        long currentTime = System.currentTimeMillis();
+        setState(this.state.hurt());
+    }
 
-        // Si le cooldown est écoulé, le joueur prend des dégâts
-        if (currentTime - lastHitTime >= COOLDOWN_TIME) {
-            decreaseLives(1);
-            lastHitTime = currentTime; // Redémarre le cooldown
-            setSprite(hurtAppearance); // Change d'apparence
-
-            // Remet l'apparence originale après le cooldown
-            Thread.ofVirtual().start(() -> {
-                try {
-                    Thread.sleep(COOLDOWN_TIME);
-                    setSprite(originalAppearance);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            });
-        }
+    /**
+     * Méthode appelée lors que le joueur prend un bonus d'invincibilité.
+     */
+    public void protect() {
+        setState(this.state.protect());
     }
 
     @Override
@@ -264,4 +235,7 @@ public class Player extends AbstractMovable {
     public int hashCode() {
         return super.hashCode();
     }
+
+
+
 }

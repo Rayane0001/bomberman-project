@@ -1,7 +1,6 @@
-package fr.univartois.butinfo.r304.bomberman.model.movables.enemy;
+package fr.univartois.butinfo.r304.bomberman.model;
 
-import fr.univartois.butinfo.r304.bomberman.model.IMovable;
-import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.strategy.MovementStrategy;
+import fr.univartois.butinfo.r304.bomberman.model.movables.enemy.MovementStrategy;
 
 /**
  * L'interface {@link IEnemy} représente un ennemi dans le jeu.

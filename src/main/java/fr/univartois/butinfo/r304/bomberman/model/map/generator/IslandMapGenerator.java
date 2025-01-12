@@ -1,11 +1,11 @@
 package fr.univartois.butinfo.r304.bomberman.model.map.generator;
 
+import fr.univartois.butinfo.r304.bomberman.model.IMapGenerator;
 import fr.univartois.butinfo.r304.bomberman.model.map.Cell;
 import fr.univartois.butinfo.r304.bomberman.model.map.GameMap;
-import fr.univartois.butinfo.r304.bomberman.model.map.IMapGenerator;
+import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IndestructibleWallState;
 import fr.univartois.butinfo.r304.bomberman.model.map.walls.state.IntactWallState;
-import fr.univartois.butinfo.r304.bomberman.model.map.walls.Wall;
 import fr.univartois.butinfo.r304.bomberman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.bomberman.view.SpriteStore;
 
