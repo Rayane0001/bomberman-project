@@ -2,12 +2,7 @@
 
 ## Description
 
-This project provides a basic implementation of the *Bomberman* game in *JavaFX*.
-To develop your own implementation of this project, you need to create a **fork**
-by clicking the `Fork` button at the top right of this page.
-
-Once done, you can invite your group members as *Developer* to allow you to work
-together on this project.
+A *Bomberman* game in *JavaFX*, developed by a team of four students from a starter project by our teacher, Romain Wallon (BUT Informatique, Université d'Artois). The assignment was to grow the game feature by feature while applying design patterns: Strategy, State and Decorator.
 
 ## Project Members
 
@@ -20,13 +15,6 @@ together on this project.
 ## Gameplay
 
 ![Gameplay Screenshot](images/gameplay.png)
-
-## Instructions
-
-You can find below the links to the lab subjects guiding you in the development
-of your project.
-
-- [Project Launch](https://gitlab.univ-artois.fr/enseignements-rwa/modules/but-2/r3-04/tp/-/tree/main/TP03)
 
 ## Architecture Overview
 
